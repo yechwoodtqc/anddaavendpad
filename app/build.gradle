@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application' version '7.4.2'
+}
+
+android {
+    namespace 'com.saraandshmuel.anddaaven'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId 'com.saraandshmuel.anddaaven'
+        minSdk 23
+        targetSdk 23
+        versionCode 74
+        versionName '0.4.0'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndDaaven/AndroidManifest.xml'
+            java.srcDirs = ['AndDaaven/src']
+            res.srcDirs = ['AndDaaven/res']
+            assets.srcDirs = ['AndDaaven/assets']
+            jniLibs.srcDirs = ['AndDaaven/libs']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation files('AndDaaven/lib/acra-2.0.3.jar')
+}
