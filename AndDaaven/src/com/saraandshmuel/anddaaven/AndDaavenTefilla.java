@@ -308,8 +308,9 @@ GestureDetector.OnGestureListener
 			default:
 				result = super.dispatchKeyEvent(event);
 			}
-		} else if (keyAction == KeyEvent.ACTION_DOWN) {
-			// Do nothing - consume event and handle on key up
+		} else if (keyAction == KeyEvent.ACTION_UP) {
+			// The matching key-down already performed the page/section action.
+			// Consume key-up too so it cannot trigger a second focus/scroll action.
 			result = true;
 		} else {
 			result = super.dispatchKeyEvent(event);
