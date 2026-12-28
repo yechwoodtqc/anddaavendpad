@@ -7,7 +7,7 @@ android {
     compileSdk 33
 
     defaultConfig {
-        applicationId 'com.saraandshmuel.anddaaven'
+        applicationId 'com.lge.anddaaven'
         minSdk 23
         targetSdk 23
         versionCode 74
