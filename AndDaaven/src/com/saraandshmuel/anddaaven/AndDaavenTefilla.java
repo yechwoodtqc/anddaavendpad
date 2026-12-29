@@ -14,6 +14,7 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.graphics.Typeface;
 import android.os.Build.VERSION;
 import android.os.Bundle;
+import android.os.AsyncTask;
 import android.preference.PreferenceManager;
 import android.text.Layout;
 import android.text.TextWatcher;
@@ -82,20 +83,40 @@ GestureDetector.OnGestureListener
 		
 		daavenScroll.setOnTouchListener(this);
 
-		// Let the loading indicator render before parsing the prayer text.
-		final View loading = findViewById(R.id.TefillaLoading);
-		daavenScroll.postDelayed(new Runnable() {
-			@Override
-			public void run() {
-				controller.showTefilla(getIntent());
-				loading.setVisibility(View.GONE);
-			}
-		}, 120);
+		// Parse the prayer away from the UI thread so the loading animation can
+		// continue drawing while the Hebrew text and section offsets are prepared.
+		loadTefillaAsync(getIntent());
 
 	// SDP TODO: if is brachot and autoindex brachot then show index here
 
 		Log.v(TAG, "onCreate() ending");
 	}
+
+
+    private void loadTefillaAsync(final Intent intent) {
+        final View loading = findViewById(R.id.TefillaLoading);
+        if (loading != null) loading.setVisibility(View.VISIBLE);
+        new AsyncTask<Void, Void, Void>() {
+            @Override
+            protected Void doInBackground(Void... unused) {
+                controller.showTefilla(intent);
+                return null;
+            }
+
+            @Override
+            protected void onPostExecute(Void unused) {
+                // Wait for the new text to be laid out before removing the cover.
+                daavenText.post(new Runnable() {
+                    @Override public void run() {
+                        if (loading != null) loading.setVisibility(View.GONE);
+                        daavenScroll.setFocusable(true);
+                        daavenScroll.setFocusableInTouchMode(true);
+                        daavenScroll.requestFocus();
+                    }
+                });
+            }
+        }.execute();
+    }
 
 	@Override 
 	protected void onStart() {
@@ -245,7 +266,7 @@ GestureDetector.OnGestureListener
 	@Override
 	protected void onNewIntent(Intent intent) {
 		Log.v(TAG, "onNewIntent() beginning");
-		controller.showTefilla(intent);
+		loadTefillaAsync(intent);
 		super.onNewIntent(intent);
 		Log.v(TAG, "onNewIntent() ending");
 	}
@@ -272,7 +293,15 @@ GestureDetector.OnGestureListener
 		// TextView/ScrollView focus engine, repeated Up presses can move focus
 		// instead of returning the prayer to its first line.
 		if (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
-			handleEvent = true;
+            handleEvent = true;
+            if (keyAction == KeyEvent.ACTION_DOWN && isReaderActionBarFocused()) {
+                if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) daavenScroll.requestFocus();
+                return true;
+            }
+            if (keyAction == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_UP
+                    && daavenScroll.getScrollY() <= 0 && focusReaderActionBarButton()) {
+                return true;
+            }
 		}
 
 		if (sectionJump
@@ -347,6 +376,30 @@ GestureDetector.OnGestureListener
 		Log.v(TAG, "findLayoutObjects() about to return");
 		return result;
 	}
+
+
+    private boolean focusReaderActionBarButton() {
+        int[] ids = { R.id.NightModeButton, android.R.id.home };
+        for (int id : ids) {
+            View candidate = findViewById(id);
+            if (candidate != null && candidate.isShown()
+                    && candidate.getVisibility() == View.VISIBLE) {
+                candidate.setFocusable(true);
+                candidate.setFocusableInTouchMode(true);
+                if (candidate.requestFocus()) return true;
+            }
+        }
+        // If actions are collapsed into the toolbar overflow, expose that menu.
+        openOptionsMenu();
+        return true;
+    }
+
+    private boolean isReaderActionBarFocused() {
+        View focused = getCurrentFocus();
+        if (focused == null) return false;
+        return focused.getId() == R.id.NightModeButton
+                || focused.getId() == android.R.id.home;
+    }
 
 	/**
 	 * Jumps back of forward a number of sections
