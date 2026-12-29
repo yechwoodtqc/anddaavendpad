@@ -298,7 +298,7 @@ GestureDetector.OnGestureListener
 		if (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
             handleEvent = true;
             if (keyAction == KeyEvent.ACTION_DOWN && isReaderActionBarFocused()) {
-                if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) daavenScroll.requestFocus();
+                if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) daavenText.requestFocus();
                 return true;
             }
             if (keyAction == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_UP
