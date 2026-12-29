@@ -153,16 +153,53 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (event.getAction() == KeyEvent.ACTION_DOWN
-                && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP
-                && (getCurrentFocus() == shacharitButton || shacharitButton.hasFocus())) {
-            // The first row is the hard stop for upward navigation. Always
-            // restore the real top, even if Android left the ScrollView offset.
-            mainScrollView.scrollTo(0, 0);
+        int key = event.getKeyCode();
+        if (key != KeyEvent.KEYCODE_DPAD_UP && key != KeyEvent.KEYCODE_DPAD_DOWN) {
+            return super.dispatchKeyEvent(event);
+        }
+        // Own vertical navigation instead of relying on Android's geometric
+        // focus search. On this small screen that search can scroll the first
+        // row/header out of view and leave the user with no path back up.
+        if (event.getAction() == KeyEvent.ACTION_UP) return true;
+        if (event.getAction() != KeyEvent.ACTION_DOWN) return true;
+
+        Button[] buttons = new Button[] { shacharitButton, minchaButton,
+            minchaFastDayButton, maarivButton, berachotButton,
+            kiddushLevanaButton, chanukkaButton, estherButton };
+        int focused = -1;
+        int last = -1;
+        for (int i = 0; i < buttons.length; i++) {
+            if (buttons[i].getVisibility() != View.VISIBLE) continue;
+            last = i;
+            if (buttons[i].hasFocus()) focused = i;
+        }
+        if (focused < 0) {
             shacharitButton.requestFocus();
+            mainScrollView.scrollTo(0, 0);
             return true;
         }
-        return super.dispatchKeyEvent(event);
+
+        int targetIndex = key == KeyEvent.KEYCODE_DPAD_UP
+                ? Math.max(0, focused - 1) : Math.min(last, focused + 1);
+        Button target = buttons[targetIndex];
+        target.requestFocus();
+
+        if (targetIndex == 0) {
+            // Do this after requestFocus: requestFocus itself may ask the
+            // ScrollView to reveal the child using stale geometry.
+            mainScrollView.scrollTo(0, 0);
+        } else {
+            View list = mainScrollView.getChildAt(0);
+            int top = list.getTop() + target.getTop();
+            int bottom = top + target.getHeight();
+            int scrollY = mainScrollView.getScrollY();
+            int viewport = mainScrollView.getHeight();
+            if (top < scrollY) mainScrollView.scrollTo(0, top);
+            else if (bottom > scrollY + viewport) {
+                mainScrollView.scrollTo(0, bottom - viewport);
+            }
+        }
+        return true;
     }
 
 	@Override
