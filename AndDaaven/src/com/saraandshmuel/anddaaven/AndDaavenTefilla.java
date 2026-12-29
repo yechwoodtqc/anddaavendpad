@@ -479,20 +479,24 @@ GestureDetector.OnGestureListener
 
 	public void pageDown(int count) {
 		Log.v(TAG, "pageDown(" + count + ") beginning");
-        int distance = Math.max(1, (scrollHeight * 2) / 3) * Math.max(1, count);
-        int current = daavenScroll.getScrollY();
-        int max = Math.max(0, daavenText.getHeight() - daavenScroll.getHeight());
-        int target = Math.min(max, current + distance);
-        daavenScroll.smoothScrollTo(0, target);
+		if (scrollHeight <= 0) calculateScrollHeight();
+		int distance = Math.max(1, (scrollHeight * 2) / 3) * Math.max(1, count);
+		int current = daavenScroll.getScrollY();
+		int max = Math.max(0, daavenText.getHeight() - daavenScroll.getHeight());
+		int target = Math.min(max, current + distance);
+		// Hardware D-pad repeats arrive faster than smooth-scroll animations finish.
+		// Apply each page immediately so the next key starts from the real position.
+		daavenScroll.scrollTo(0, target);
 		Log.v(TAG, "pageDown() ending at " + target + " max=" + max);
 	}
 
 	public void pageUp(int count) {
 		Log.v(TAG, "pageUp(" + count + ") beginning");
-        int distance = Math.max(1, (scrollHeight * 2) / 3) * Math.max(1, count);
-        int current = daavenScroll.getScrollY();
-        int target = current <= distance || current <= 2 ? 0 : current - distance;
-        daavenScroll.smoothScrollTo(0, target);
+		if (scrollHeight <= 0) calculateScrollHeight();
+		int distance = Math.max(1, (scrollHeight * 2) / 3) * Math.max(1, count);
+		int current = daavenScroll.getScrollY();
+		int target = current <= distance || current <= 2 ? 0 : current - distance;
+		daavenScroll.scrollTo(0, target);
 		Log.v(TAG, "pageUp() ending at " + target);
 	}
 
