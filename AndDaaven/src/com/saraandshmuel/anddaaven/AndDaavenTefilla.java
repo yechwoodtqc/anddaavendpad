@@ -254,8 +254,6 @@ GestureDetector.OnGestureListener
 	public boolean dispatchKeyEvent(KeyEvent event) {
 		Log.v(TAG, "dispatchKeyEvent() beginning");
 		boolean result = false;
-		boolean pageDown = PreferenceManager.getDefaultSharedPreferences(this)
-				.getBoolean("PageDown", true);
 		boolean sectionJump = PreferenceManager.getDefaultSharedPreferences(
 				this).getBoolean("SectionJump", true);
 		String volumeButtonCode = PreferenceManager
@@ -270,8 +268,10 @@ GestureDetector.OnGestureListener
 		// Flag to determine if AndDaaven handles the event or if it delegates
 		boolean handleEvent = false;
 
-		if (pageDown
-				&& (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN)) {
+		// Always own D-pad vertical navigation. If this is delegated to the
+		// TextView/ScrollView focus engine, repeated Up presses can move focus
+		// instead of returning the prayer to its first line.
+		if (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
 			handleEvent = true;
 		}
 
@@ -498,8 +498,11 @@ GestureDetector.OnGestureListener
         int page = Math.max(1, (viewport * 4) / 5);
         int current = daavenScroll.getScrollY();
         int distance = page * Math.max(1, count);
-        int target = current <= distance ? 0 : current - distance;
+        int target = current <= distance || current <= 2 ? 0 : current - distance;
         daavenScroll.scrollTo(0, target);
+        if (target == 0) daavenScroll.post(new Runnable() {
+            @Override public void run() { daavenScroll.scrollTo(0, 0); }
+        });
 		Log.v(TAG, "pageUp() ending at " + target);
 	}
 
