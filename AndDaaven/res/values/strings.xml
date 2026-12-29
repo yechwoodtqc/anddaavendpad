@@ -3,25 +3,25 @@
     <string name="hello">AndDaaven version </string>
     <string name="app_name">AndDaaven</string>
 <string-array name="TefillaName">
-	<item>Shacharit</item>
-	<item>Mincha</item>
-	<item>Mincha (fast days)</item>
+	<item>Shacharis</item>
+	<item>Minchah</item>
+	<item>Minchah (fast days)</item>
 	<item>Maariv</item>
-	<item>B\'rachot</item>
-	<item>Kiddush Levana</item>
-	<item>Chanukka</item>
-	<item>Esther</item>
+	<item>Berachos</item>
+	<item>Kiddush Levanah</item>
+	<item>Chanukah</item>
+	<item>Megillas Esther</item>
 </string-array>
 <string-array name="Nusach">
     <item>Ashkenaz</item>
     <item>Edot HaMizrah - Seattle - Zehut Yosef</item>
     <item>Ari - Chabad - Tehillat Hashem</item>
 </string-array>
-<string name="GoText">Da\'aven! תפילה</string>
+<string name="GoText">Daven! תפילה</string>
 <string name="MenuAbout">About AndDaaven</string>
 <string name="MenuSettings">Settings</string>
 <string name="MenuAboutCondensed">About…</string>
-<string name="MenuIndex">Index</string>
+<string name="MenuIndex">Contents</string>
 <string name="MenuDarkMode">Day/Night Mode</string>
 <string name="MenuFeedback">Bugs/Feedback</string>
 <string name="MenuChangelog">Recent changes…</string>
@@ -33,8 +33,8 @@
 \n\n
 <b>Texts</b>:
 Thanks to Moishe (Richard) Davidovichi for the text of daavening.
-Text of Megillat Esther from <a href="http://he.wikisource.org/wiki/אסתר_טעמים_מסומן">Wikisource</a>.  Text is licensed <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons BY-SA 3.0</a> 
-Text of fast day additions and kiddush levana from Siddur Bnei Ashkenaz via <a href="http://http://opensiddur.org">OpenSiddur</a>.  Text is licensed <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons BY-SA 3.0</a>\n
+Text of Megillas Esther from <a href="http://he.wikisource.org/wiki/אסתר_טעמים_מסומן">Wikisource</a>.  Text is licensed <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons BY-SA 3.0</a> 
+Text of fast day additions and Kiddush Levanah from Siddur Bnei Ashkenaz via <a href="http://http://opensiddur.org">OpenSiddur</a>.  Text is licensed <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons BY-SA 3.0</a>\n
 Additional text from the <a href="http://he.wikisource.org/wiki/משתמש:Dovi/תורה_על_פי_המסורה/פינחס">מקרא על פי המסורה</a> project.  Text is licensed <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons BY-SA 3.0</a>\n
 Some texts provided by Arie Skliarouk.\n
 Text of Zehut Yosef provided by Isaac Azose / Sephardic Traditions Foundation.\n

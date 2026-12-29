@@ -13,12 +13,14 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.Button;
 import android.widget.Spinner;
+import android.widget.ScrollView;
 
 
 /**
@@ -107,37 +109,54 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
     	
 		Log.v(TAG, "onCreate() 06");
 
-    	// get time
+    	// Keep the prayer list at its true top and start D-pad focus on its first row.
     	Time time = new Time();
     	time.setToNow();
-    	int hour = time.hour;
-    	
-    	// heuristically guess the correct tefilla
-    	Button toHighlight;
-    	if ( hour >= 4 && hour < 12 ) {
-    		toHighlight = shacharitButton;
-    	} else if ( hour >= 12 && hour < 18 ) {
-    		toHighlight = minchaButton;
-    	} else {
-    		toHighlight = maarivButton;
-    	}
-
-		Log.v(TAG, "onCreate() 07");
     	HebrewDate h = new HebrewDate(time);
     	if (model.isFastDay(h, time)) {
     		minchaFastDayButton.setVisibility(View.VISIBLE);
-    		if (toHighlight==minchaButton) toHighlight=minchaFastDayButton;
     	}
+        mainScrollView = (ScrollView) findViewById(R.id.MainScreenScrollView);
+        configurePrayerFocusOrder();
+        mainScrollView.post(new Runnable() {
+            @Override public void run() {
+                mainScrollView.scrollTo(0, 0);
+                shacharitButton.requestFocus();
+            }
+        });
 
-		Log.v(TAG, "onCreate() 08");
-
-    	toHighlight.setLines(4);
-    	toHighlight.requestFocus();
-    	
-    	// Add the version number to the title bar
+	// Add the version number to the title bar
 		setTitle(getTitle() + " " + AndDaavenBaseModel.getVersion(this));
 		
 		Log.v(TAG, "onCreate() ending");
+    }
+
+
+    private void configurePrayerFocusOrder() {
+        Button[] buttons = new Button[] { shacharitButton, minchaButton,
+            minchaFastDayButton, maarivButton, berachotButton,
+            kiddushLevanaButton, chanukkaButton, estherButton };
+        Button first = null;
+        Button previous = null;
+        for (Button button : buttons) {
+            if (button.getVisibility() != View.VISIBLE) continue;
+            if (first == null) first = button;
+            button.setNextFocusUpId(previous == null ? button.getId() : previous.getId());
+            if (previous != null) previous.setNextFocusDownId(button.getId());
+            previous = button;
+        }
+        if (previous != null) previous.setNextFocusDownId(previous.getId());
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN
+                && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP
+                && getCurrentFocus() == shacharitButton) {
+            mainScrollView.scrollTo(0, 0);
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
     }
 
 	@Override

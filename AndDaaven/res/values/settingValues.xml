@@ -7,10 +7,10 @@
 <string name="WorkaroundTitle">Workarounds</string>
 
 <string name="ShowNikudKey">ShowNikud</string>
-<string name="ShowNikudTitle">Show Nikud</string>
+<string name="ShowNikudTitle">Show Nekudos</string>
 <string name="ShowNikudSummary">Controls whether or not Nikud is displayed</string>
-<string name="ShowNikudSummaryOn">Nikud will be displayed</string>
-<string name="ShowNikudSummaryOff">Nikud will not be displayed</string>
+<string name="ShowNikudSummaryOn">Nekudos will be displayed</string>
+<string name="ShowNikudSummaryOff">Nekudos will not be displayed</string>
 <string name="ShowMetegKey">ShowMeteg</string>
 <string name="ShowMetegTitle">Show Meteg</string>
 <string name="ShowMetegSummary">Controls whether or not Meteg is displayed</string>
@@ -33,14 +33,14 @@
 <string name="PinchZoomSummaryOff">Pinch/spread gestures will not zoom text</string>
 <string name="FullScreenKey">FullScreen</string>
 <string name="FullScreenTitle">Full Screen</string>
-<string name="FullScreenSummary">Controls whether or not tefilla is displayed full screen</string>
-<string name="FullScreenSummaryOn">Tefilla will be displayed full screen</string>
-<string name="FullScreenSummaryOff">Tefilla will not be displayed full screen</string>
+<string name="FullScreenSummary">Controls whether or not the tefillah is displayed full screen</string>
+<string name="FullScreenSummaryOn">Tefillah will be displayed full screen</string>
+<string name="FullScreenSummaryOff">Tefillah will not be displayed full screen</string>
 <string name="FontKey">TextFont</string>
 <string name="FontTitle">Text Font</string>
-<string name="FontSummary">Controls the font used to display Tefilla</string>
+<string name="FontSummary">Controls the font used to display the Tefillah</string>
 <string name="FontDialogTitle">Select font…</string>
-<string name="FontDialogMessage">Selects the font used to display Tefilla</string>
+<string name="FontDialogMessage">Selects the font used to display the Tefillah</string>
 <string-array name="FontNames">
 	<item>FreeMono</item>
 	<item>FreeSans</item>
@@ -54,7 +54,7 @@
 </string-array>
 <string name="FontSizeKey">FontSize</string>
 <string name="FontSizeTitle">Text Size</string>
-<string name="FontSizeSummary">Controls the size of the font used to display Tefilla</string>
+<string name="FontSizeSummary">Controls the size of the font used to display the Tefillah</string>
 <string name="FontSizeDialogTitle">Select font size…</string>
 <string name="FontSizeDialogMessage">Selects the font size used to display Tefilla</string>
 <string-array name="FontSizes">
@@ -78,8 +78,8 @@
 <string name="PageDownKey">PageDown</string>
 <string name="PageDownTitle">Scroll by Screen</string>
 <string name="PageDownSummary">Controls whether or not text is scrolls a screen at a time</string>
-<string name="PageDownSummaryOn">Tefilla will scroll a screen at a time when up/down is pressed</string>
-<string name="PageDownSummaryOff">Tefilla will scroll as usual</string>
+<string name="PageDownSummaryOn">Tefillah will scroll a screen at a time when up/down is pressed</string>
+<string name="PageDownSummaryOff">Tefillah will scroll as usual</string>
 <string name="SectionJumpKey">SectionJump</string>
 <string name="SectionJumpTitle">Section Jump</string>
 <string name="SectionJumpSummary">Controls whether or not text is scrolls a screen at a time</string>
@@ -102,25 +102,25 @@
 <string name="TapToScrollSummaryOff">Screen taps will be ignored</string>
 
 <string name="AutoIndexShacharitKey">AutoIndexShacharit</string>
-<string name="AutoIndexShacharitTitle">Auto-show index for Shacharit</string>
-<string name="AutoIndexShacharitSummary">Automatically show index when opening Shacharit</string>
-<string name="AutoIndexShacharitSummaryOn">Opening Shacharit will automatically show index</string>
-<string name="AutoIndexShacharitSummaryOff">Opening Shacharit will show the beginning of the text</string>
+<string name="AutoIndexShacharitTitle">Auto-show index for Shacharis</string>
+<string name="AutoIndexShacharitSummary">Automatically show index when opening Shacharis</string>
+<string name="AutoIndexShacharitSummaryOn">Opening Shacharis will automatically show index</string>
+<string name="AutoIndexShacharitSummaryOff">Opening Shacharis will show the beginning of the text</string>
 <string name="AutoIndexMinchaKey">AutoIndexMincha</string>
-<string name="AutoIndexMinchaTitle">Auto-show index for Mincha</string>
-<string name="AutoIndexMinchaSummary">Automatically show index when opening Mincha</string>
-<string name="AutoIndexMinchaSummaryOn">Opening Mincha will automatically show index</string>
-<string name="AutoIndexMinchaSummaryOff">Opening Mincha will show the beginning of the text</string>
+<string name="AutoIndexMinchaTitle">Auto-show index for Minchah</string>
+<string name="AutoIndexMinchaSummary">Automatically show index when opening Minchah</string>
+<string name="AutoIndexMinchaSummaryOn">Opening Minchah will automatically show index</string>
+<string name="AutoIndexMinchaSummaryOff">Opening Minchah will show the beginning of the text</string>
 <string name="AutoIndexMaarivKey">AutoIndexMaariv</string>
 <string name="AutoIndexMaarivTitle">Auto-show index for </string>
 <string name="AutoIndexMaarivSummary">Automatically show index when opening Maariv</string>
 <string name="AutoIndexMaarivSummaryOn">Opening Maariv will automatically show index</string>
 <string name="AutoIndexMaarivSummaryOff">Opening Maariv will show the beginning of the text</string>
 <string name="AutoIndexBrachotKey">AutoIndexBrachot</string>
-<string name="AutoIndexBrachotTitle">Auto-show index for Brachot</string>
-<string name="AutoIndexBrachotSummary">Automatically show index when opening Brachot</string>
-<string name="AutoIndexBrachotSummaryOn">Opening Brachot will automatically show index</string>
-<string name="AutoIndexBrachotSummaryOff">Opening Brachot will show the beginning of the text</string>
+<string name="AutoIndexBrachotTitle">Auto-show index for Berachos</string>
+<string name="AutoIndexBrachotSummary">Automatically show index when opening Berachos</string>
+<string name="AutoIndexBrachotSummaryOn">Opening Berachos will automatically show index</string>
+<string name="AutoIndexBrachotSummaryOff">Opening Berachos will show the beginning of the text</string>
 
 <string name="OldAlignmentKey">OldAlignment</string>
 <string name="OldAlignmentTitle">Reverse alignment</string>

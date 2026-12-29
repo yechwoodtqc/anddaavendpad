@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F5F3EF" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="vertical" android:paddingLeft="5dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="vertical" android:paddingLeft="5dp" android:focusable="false" android:descendantFocusability="blocksDescendants">
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ANDDAAVEN" android:textColor="#183B50" android:textSize="20sp" android:textStyle="bold" android:letterSpacing="0.08"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your daily Siddur" android:textColor="#71808B" android:textSize="11sp"/>
 </LinearLayout>
 <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:layout_marginBottom="5dp" android:background="#D9E0E3"/>
 <Spinner android:id="@+id/NusachSpinner" android:layout_height="wrap_content" android:layout_width="match_parent" android:entries="@array/Nusach" android:visibility="gone"/>
-<ScrollView android:id="@+id/MainScreenScrollView" android:layout_height="0dp" android:layout_width="match_parent" android:layout_weight="1" android:fillViewport="true" android:scrollbars="vertical" android:fadeScrollbars="false">
+<ScrollView android:id="@+id/MainScreenScrollView" android:layout_height="0dp" android:layout_width="match_parent" android:layout_weight="1" android:fillViewport="true" android:scrollbars="vertical" android:fadeScrollbars="false" android:descendantFocusability="afterDescendants">
 <LinearLayout android:id="@+id/LinearLayout02" android:layout_height="wrap_content" android:orientation="vertical" android:layout_width="match_parent" android:paddingTop="2dp" android:paddingBottom="2dp">
 <Button android:layout_height="48dp" android:id="@+id/ShacharitButton" android:drawableLeft="@drawable/ic_prayer_sun" android:drawablePadding="8dp" android:text="Shacharit  שחרית" android:layout_width="match_parent" style="@style/SiddurChoiceButton"/>
 <Button android:layout_height="48dp" android:id="@+id/MinchaButton" android:drawableLeft="@drawable/ic_prayer_sun" android:drawablePadding="8dp" android:text="Mincha  מנחה" android:layout_width="match_parent" style="@style/SiddurChoiceButton"/>

@@ -479,20 +479,20 @@ GestureDetector.OnGestureListener
 
 	public void pageDown(int count) {
 		Log.v(TAG, "pageDown(" + count + ") beginning");
-		for (int i = 0; i < count; ++i) {
-			daavenScroll.smoothScrollBy(0, Math.max(1, (scrollHeight * 2) / 3));
-			Log.d(TAG, "smoothScrollBy(0," + ((scrollHeight * 2) / 3) + ")");
-		}
-		Log.v(TAG, "pageDown() ending");
+        int page = Math.max(1, (scrollHeight * 2) / 3);
+        int max = Math.max(0, daavenText.getHeight() - daavenScroll.getHeight());
+        int target = Math.min(max, daavenScroll.getScrollY() + page * Math.max(1, count));
+        daavenScroll.smoothScrollTo(0, target);
+		Log.v(TAG, "pageDown() ending at " + target);
 	}
 
 	public void pageUp(int count) {
 		Log.v(TAG, "pageUp(" + count + ") beginning");
-		for (int i = 0; i < count; ++i) {
-			daavenScroll.smoothScrollBy(0, -Math.max(1, (scrollHeight * 2) / 3));
-			Log.v(TAG, "smoothScrollBy(0," + (-((scrollHeight * 2) / 3)) + ")");
-		}
-		Log.v(TAG, "pageUp() ending");
+        int page = Math.max(1, (scrollHeight * 2) / 3);
+        int target = Math.max(0, daavenScroll.getScrollY() - page * Math.max(1, count));
+        if (target == 0) daavenScroll.scrollTo(0, 0);
+        else daavenScroll.smoothScrollTo(0, target);
+		Log.v(TAG, "pageUp() ending at " + target);
 	}
 
 	@Override
