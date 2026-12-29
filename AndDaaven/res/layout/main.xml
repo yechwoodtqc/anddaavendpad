@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F5F3EF" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
-<LinearLayout android:layout_width="match_parent" android:id="@+id/MainHeader" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="vertical" android:paddingLeft="5dp" android:focusable="true" android:focusableInTouchMode="true" android:background="@drawable/siddur_header_focus" android:descendantFocusability="blocksDescendants">
+<LinearLayout android:layout_width="match_parent" android:id="@+id/MainHeader" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="vertical" android:paddingLeft="5dp" android:focusable="false" android:focusableInTouchMode="false" android:background="@drawable/siddur_header_focus" android:descendantFocusability="blocksDescendants">
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ANDDAAVEN" android:textColor="#183B50" android:textSize="20sp" android:textStyle="bold" android:letterSpacing="0.08"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your daily Siddur" android:textColor="#71808B" android:textSize="11sp"/>
 </LinearLayout>
