@@ -117,6 +117,9 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
     		minchaFastDayButton.setVisibility(View.VISIBLE);
     	}
         mainScrollView = (ScrollView) findViewById(R.id.MainScreenScrollView);
+        mainScrollView.setFocusable(false);
+        mainScrollView.setFocusableInTouchMode(false);
+        mainScrollView.setSmoothScrollingEnabled(false);
         configurePrayerFocusOrder();
         mainScrollView.post(new Runnable() {
             @Override public void run() {
@@ -152,8 +155,11 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN
                 && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP
-                && getCurrentFocus() == shacharitButton) {
+                && (getCurrentFocus() == shacharitButton || shacharitButton.hasFocus())) {
+            // The first row is the hard stop for upward navigation. Always
+            // restore the real top, even if Android left the ScrollView offset.
             mainScrollView.scrollTo(0, 0);
+            shacharitButton.requestFocus();
             return true;
         }
         return super.dispatchKeyEvent(event);
