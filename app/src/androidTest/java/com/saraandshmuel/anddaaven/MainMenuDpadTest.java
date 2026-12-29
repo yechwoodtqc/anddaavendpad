@@ -149,7 +149,7 @@ public class MainMenuDpadTest {
             }
         });
 
-        Activity launched = instrumentation.waitForMonitorWithTimeout(monitor, 10000);
+        final Activity launched = instrumentation.waitForMonitorWithTimeout(monitor, 10000);
         assertNotNull("Opening Shacharis must launch the prayer reader", launched);
         instrumentation.waitForIdleSync();
         Thread.sleep(500); // allow the reader's short loading handoff to finish
