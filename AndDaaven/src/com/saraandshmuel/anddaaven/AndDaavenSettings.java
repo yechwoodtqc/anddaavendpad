@@ -7,6 +7,7 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.util.Log;
+import android.view.MenuItem;
 
 public class AndDaavenSettings extends PreferenceActivity {
 	public static final String PREFS_NAME = "AndDaavenPrefs";
@@ -14,11 +15,19 @@ public class AndDaavenSettings extends PreferenceActivity {
 
 	/** Called when the activity is first created. */
 	@Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) { finish(); return true; }
+        return super.onOptionsItemSelected(item);
+    }
+
+	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		Log.v(TAG, "onCreate() beginning");
     	// layout view from resource XML file
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.settings);
+        setTitle(R.string.MenuSettings);
+        if (getActionBar() != null) getActionBar().setDisplayHomeAsUpEnabled(true);
 		
         PreferenceManager man=getPreferenceManager();
 		

@@ -16,7 +16,7 @@
     <application
         android:name="com.saraandshmuel.anddaaven.AndDaavenCrashReporting"
         android:allowBackup="true"
-        android:icon="@drawable/ic_launcher_anddaaven"
+        android:icon="@drawable/ic_launcher_modern"
         android:label="@string/app_name"
         android:theme="@style/MyLight">
         <activity
