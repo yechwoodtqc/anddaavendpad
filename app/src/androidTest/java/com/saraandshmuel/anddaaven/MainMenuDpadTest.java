@@ -3,6 +3,7 @@ package com.saraandshmuel.anddaaven;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.view.KeyEvent;
+import android.view.InputDevice;
 import android.view.View;
 import android.app.UiAutomation;
 import android.os.SystemClock;
@@ -39,6 +40,9 @@ public class MainMenuDpadTest {
                 KeyEvent.ACTION_DOWN, keyCode, 0);
         KeyEvent up = new KeyEvent(downTime, SystemClock.uptimeMillis(),
                 KeyEvent.ACTION_UP, keyCode, 0);
+        // Model the physical LG Exalt D-pad, not an un-sourced virtual key.
+        down.setSource(InputDevice.SOURCE_DPAD);
+        up.setSource(InputDevice.SOURCE_DPAD);
         assertTrue("Instrumentation must inject the D-pad down event",
                 automation.injectInputEvent(down, true));
         assertTrue("Instrumentation must inject the D-pad up event",
