@@ -121,12 +121,16 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         mainScrollView.setFocusableInTouchMode(false);
         mainScrollView.setSmoothScrollingEnabled(false);
         configurePrayerFocusOrder();
-        mainScrollView.post(new Runnable() {
+        // Action-bar menu items can claim initial focus after onCreate. Reassert
+        // the first prayer only after the decor and toolbar have finished attaching.
+        getWindow().getDecorView().postDelayed(new Runnable() {
             @Override public void run() {
                 mainScrollView.scrollTo(0, 0);
+                shacharitButton.setFocusable(true);
+                shacharitButton.setFocusableInTouchMode(true);
                 shacharitButton.requestFocus();
             }
-        });
+        }, 300);
 
 	// Add the version number to the title bar
 		setTitle(getTitle() + " " + AndDaavenBaseModel.getVersion(this));
