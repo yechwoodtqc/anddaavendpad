@@ -31,6 +31,7 @@ jobs:
       - name: Build test APKs before starting emulator
         run: gradle --no-daemon assembleDebug assembleDebugAndroidTest
       - name: Run Android 6 D-pad instrumentation tests
+        timeout-minutes: 15
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 23
@@ -42,17 +43,25 @@ jobs:
           disable-animations: true
           disable-linux-hw-accel: true
           script: |
+            set -o pipefail
+            echo '=== Emulator device ==='
+            adb devices -l
+            echo '=== Android boot state ==='
+            adb shell getprop sys.boot_completed
             adb shell wm size 240x400
             adb shell wm density 160
             adb shell settings put global animator_duration_scale 0
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global window_animation_scale 0
-            gradle --no-daemon --stacktrace connectedDebugAndroidTest
+            echo '=== Running D-pad instrumentation tests (8-minute limit) ==='
+            timeout --signal=TERM --kill-after=30s 8m gradle --no-daemon --stacktrace --console=plain connectedDebugAndroidTest
       - name: Build Android 6 compatible APK
+        if: always()
         run: gradle --no-daemon assembleDebug
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: anddaaven-dpad-debug
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          if-no-files-found: warn
