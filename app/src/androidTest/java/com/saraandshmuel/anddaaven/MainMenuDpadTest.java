@@ -233,4 +233,26 @@ public class MainMenuDpadTest {
         instrumentation.removeMonitor(monitor);
     }
 
+    @Test
+    public void mainMenuPrayerLabelsAreHebrewOnlyAndHaveNoIcons() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+            @Override public void run() {
+                int[] ids = { R.id.ShacharitButton, R.id.MinchaButton, R.id.MaarivButton,
+                        R.id.BerachotButton, R.id.KiddushLevanaButton,
+                        R.id.ChanukkaButton, R.id.EstherButton };
+                for (int id : ids) {
+                    android.widget.Button button = (android.widget.Button) activity().findViewById(id);
+                    assertNotNull(button);
+                    assertTrue("Prayer menu must show Hebrew only",
+                            button.getText().toString().matches("[\\u0590-\\u05FF\\s]+"));
+                    assertTrue("Prayer menu must not show decorative icons",
+                            button.getCompoundDrawables()[0] == null
+                                    && button.getCompoundDrawables()[1] == null
+                                    && button.getCompoundDrawables()[2] == null
+                                    && button.getCompoundDrawables()[3] == null);
+                }
+            }
+        });
+    }
+
 }
