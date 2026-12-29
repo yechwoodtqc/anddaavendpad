@@ -382,7 +382,8 @@ GestureDetector.OnGestureListener
 
 
     private boolean focusReaderActionBarButton() {
-        int[] ids = { R.id.NightModeButton, android.R.id.home };
+        int[] ids = { R.id.Index, R.id.NightModeButton, R.id.Settings,
+                R.id.About, R.id.FeedbackButton, R.id.ChangelogButton, android.R.id.home };
         for (int id : ids) {
             View candidate = findViewById(id);
             if (candidate != null && candidate.isShown()
@@ -400,8 +401,11 @@ GestureDetector.OnGestureListener
     private boolean isReaderActionBarFocused() {
         View focused = getCurrentFocus();
         if (focused == null) return false;
-        return focused.getId() == R.id.NightModeButton
-                || focused.getId() == android.R.id.home;
+        int id = focused.getId();
+        return id == R.id.Index || id == R.id.NightModeButton
+                || id == R.id.Settings || id == R.id.About
+                || id == R.id.FeedbackButton || id == R.id.ChangelogButton
+                || id == android.R.id.home;
     }
 
 	/**
