@@ -81,8 +81,15 @@ GestureDetector.OnGestureListener
 		
 		daavenScroll.setOnTouchListener(this);
 
-		// find and setup text to display
-		controller.showTefilla(getIntent());
+		// Let the loading indicator render before parsing the prayer text.
+		final View loading = findViewById(R.id.TefillaLoading);
+		daavenScroll.postDelayed(new Runnable() {
+			@Override
+			public void run() {
+				controller.showTefilla(getIntent());
+				loading.setVisibility(View.GONE);
+			}
+		}, 120);
 
 	// SDP TODO: if is brachot and autoindex brachot then show index here
 
