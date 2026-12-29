@@ -452,8 +452,8 @@ GestureDetector.OnGestureListener
 	public void pageDown(int count) {
 		Log.v(TAG, "pageDown(" + count + ") beginning");
 		for (int i = 0; i < count; ++i) {
-			daavenScroll.scrollBy(0, scrollHeight);
-			Log.d(TAG, "scrollBy(0," + scrollHeight + ")");
+			daavenScroll.smoothScrollBy(0, Math.max(1, (scrollHeight * 2) / 3));
+			Log.d(TAG, "smoothScrollBy(0," + ((scrollHeight * 2) / 3) + ")");
 		}
 		Log.v(TAG, "pageDown() ending");
 	}
@@ -461,8 +461,8 @@ GestureDetector.OnGestureListener
 	public void pageUp(int count) {
 		Log.v(TAG, "pageUp(" + count + ") beginning");
 		for (int i = 0; i < count; ++i) {
-			daavenScroll.scrollBy(0, -scrollHeight);
-			Log.v(TAG, "scrollBy(0," + (-scrollHeight) + ")");
+			daavenScroll.smoothScrollBy(0, -Math.max(1, (scrollHeight * 2) / 3));
+			Log.v(TAG, "smoothScrollBy(0," + (-((scrollHeight * 2) / 3)) + ")");
 		}
 		Log.v(TAG, "pageUp() ending");
 	}
