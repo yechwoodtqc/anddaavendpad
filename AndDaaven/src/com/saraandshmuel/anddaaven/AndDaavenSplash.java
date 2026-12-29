@@ -139,15 +139,41 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         Button[] buttons = new Button[] { shacharitButton, minchaButton,
             minchaFastDayButton, maarivButton, berachotButton,
             kiddushLevanaButton, chanukkaButton, estherButton };
+        Button previous = null;
+        for (Button button : buttons) {
+            if (button.getVisibility() != View.VISIBLE) continue;
+            if (previous != null) {
+                previous.setNextFocusDownId(button.getId());
+                button.setNextFocusUpId(previous.getId());
+            } else {
+                button.setNextFocusUpId(button.getId());
+            }
+            previous = button;
+        }
+        if (previous != null) previous.setNextFocusDownId(previous.getId());
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int key = event.getKeyCode();
+        if (key != KeyEvent.KEYCODE_DPAD_UP && key != KeyEvent.KEYCODE_DPAD_DOWN) {
+            return super.dispatchKeyEvent(event);
+        }
+        if (event.getAction() == KeyEvent.ACTION_UP) return true;
+        if (event.getAction() != KeyEvent.ACTION_DOWN) return true;
+
+        Button[] buttons = new Button[] { shacharitButton, minchaButton,
+            minchaFastDayButton, maarivButton, berachotButton,
+            kiddushLevanaButton, chanukkaButton, estherButton };
         Button[] visible = new Button[buttons.length];
-        int visibleCount = 0;
+        int count = 0;
         int focused = -1;
         for (Button button : buttons) {
             if (button.getVisibility() != View.VISIBLE) continue;
-            if (button.hasFocus()) focused = visibleCount;
-            visible[visibleCount++] = button;
+            if (button.hasFocus()) focused = count;
+            visible[count++] = button;
         }
-        if (visibleCount == 0) return true;
+        if (count == 0) return true;
         if (focused < 0) {
             visible[0].requestFocus();
             mainScrollView.scrollTo(0, 0);
@@ -155,23 +181,20 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         }
 
         int targetIndex = key == KeyEvent.KEYCODE_DPAD_UP
-                ? Math.max(0, focused - 1) : Math.min(visibleCount - 1, focused + 1);
+                ? Math.max(0, focused - 1) : Math.min(count - 1, focused + 1);
         Button target = visible[targetIndex];
         target.requestFocus();
-
         if (targetIndex == 0) {
-            // Do this after requestFocus: requestFocus itself may ask the
-            // ScrollView to reveal the child using stale geometry.
             mainScrollView.scrollTo(0, 0);
         } else {
-            View list = mainScrollView.getChildAt(0);
-            int top = list.getTop() + target.getTop();
+            View content = mainScrollView.getChildAt(0);
+            int top = content.getTop() + target.getTop();
             int bottom = top + target.getHeight();
             int scrollY = mainScrollView.getScrollY();
-            int viewport = mainScrollView.getHeight();
+            int viewportBottom = scrollY + mainScrollView.getHeight();
             if (top < scrollY) mainScrollView.scrollTo(0, top);
-            else if (bottom > scrollY + viewport) {
-                mainScrollView.scrollTo(0, bottom - viewport);
+            else if (bottom > viewportBottom) {
+                mainScrollView.scrollTo(0, bottom - mainScrollView.getHeight());
             }
         }
         return true;
