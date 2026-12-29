@@ -225,7 +225,9 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
             return true;
         }
         if (key == KeyEvent.KEYCODE_DPAD_UP && focused == 0) {
-            if (!focusTopActionBarButton()) openOptionsMenu();
+            // Prefer a visible toolbar action. If all actions are collapsed,
+            // use the header as a stable focus stop; another Up opens overflow.
+            if (!focusTopActionBarButton() && header != null) header.requestFocus();
             mainScrollView.scrollTo(0, 0);
             return true;
         }
