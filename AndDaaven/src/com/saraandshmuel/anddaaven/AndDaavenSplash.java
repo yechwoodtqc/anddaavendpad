@@ -209,7 +209,10 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
             return true;
         }
         if (header != null && header.hasFocus()) {
-            if (key == KeyEvent.KEYCODE_DPAD_UP && focusTopActionBarButton()) return true;
+            if (key == KeyEvent.KEYCODE_DPAD_UP) {
+                if (!focusTopActionBarButton()) openOptionsMenu();
+                return true;
+            }
             if (key == KeyEvent.KEYCODE_DPAD_DOWN) {
                 visible[0].requestFocus();
                 mainScrollView.scrollTo(0, 0);
@@ -222,7 +225,7 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
             return true;
         }
         if (key == KeyEvent.KEYCODE_DPAD_UP && focused == 0) {
-            if (!focusTopActionBarButton() && header != null) header.requestFocus();
+            if (!focusTopActionBarButton()) openOptionsMenu();
             mainScrollView.scrollTo(0, 0);
             return true;
         }
