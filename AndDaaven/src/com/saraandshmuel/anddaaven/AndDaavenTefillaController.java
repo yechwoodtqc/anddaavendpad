@@ -131,7 +131,10 @@ public class AndDaavenTefillaController extends AndDaavenBaseController {
 		}
 	
 		Log.v(TAG, "About to set title");
-		activity.setTitle(model.getDateString());
+        final String title = model.getDateString();
+        activity.runOnUiThread(new Runnable() {
+            @Override public void run() { activity.setTitle(title); }
+        });
 	
 	//		daavenText.postAfterDraw(new Runnable() {
 	//			public void run() {
