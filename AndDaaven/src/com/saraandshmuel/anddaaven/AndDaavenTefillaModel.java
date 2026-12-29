@@ -11,6 +11,7 @@ import org.acra.ErrorReporter;
 import org.xml.sax.XMLReader;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
@@ -22,6 +23,8 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.UnderlineSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.widget.Toast;
 import java.util.HashMap;
@@ -216,6 +219,9 @@ public class AndDaavenTefillaModel extends AndDaavenBaseModel implements TagHand
 					int begin=sectionOffsets.get(i);
 					int end=begin+sectionNames.get(i).length();
 					spanText.setSpan(new UnderlineSpan(), begin, end, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                    boolean dark = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("DarkMode", false);
+                    spanText.setSpan(new ForegroundColorSpan(dark ? 0xFF9BC9E8 : 0xFF285A83), begin, end, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                    spanText.setSpan(new StyleSpan(Typeface.BOLD), begin, end, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
 				}
 			}
 			// Spanned spanText = Html.fromHtml(sb.toString(), null, this);

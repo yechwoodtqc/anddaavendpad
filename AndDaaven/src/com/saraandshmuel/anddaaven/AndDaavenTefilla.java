@@ -69,6 +69,7 @@ GestureDetector.OnGestureListener
 		setContentView(R.layout.daaven);
 		findLayoutObjects();
 		view.findLayoutObjects();
+        applyReaderTheme();
 
 		PreferenceManager.getDefaultSharedPreferences(this)
 				.registerOnSharedPreferenceChangeListener(this);
@@ -212,6 +213,26 @@ GestureDetector.OnGestureListener
 	/**
 	 * Saves local pointers to interesting objects so they may be manipulated
 	 */
+
+    private void applyReaderTheme() {
+        boolean dark = PreferenceManager.getDefaultSharedPreferences(this).getBoolean("DarkMode", false);
+        int background = dark ? 0xFF121B24 : 0xFFFBF8F1;
+        int foreground = dark ? 0xFFECE7DD : 0xFF25313A;
+        View root = findViewById(R.id.TefillaRoot);
+        View loading = findViewById(R.id.TefillaLoading);
+        if (root != null) root.setBackgroundColor(background);
+        if (loading != null) loading.setBackgroundColor(background);
+        if (daavenScroll != null) daavenScroll.setBackgroundColor(background);
+        if (daavenText != null) {
+            daavenText.setTextColor(foreground);
+            daavenText.setLineSpacing(4.0f, 1.12f);
+        }
+        View label = findViewById(R.id.TefillaLoadingLabel);
+        if (label instanceof android.widget.TextView) {
+            ((android.widget.TextView) label).setTextColor(dark ? 0xFF9BC9E8 : 0xFF285A83);
+        }
+    }
+
 	private void findLayoutObjects() {
 		Log.v(TAG, "findLayoutObjects() beginning");
 		daavenText = (AndDaavenTextView) findViewById(R.id.DaavenText);

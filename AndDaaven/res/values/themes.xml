@@ -1,24 +1,5 @@
 <resources>
-    <style name="MyLight" parent="@android:style/Theme.Material.Light">
-        <item name="android:fontFamily">sans</item>
-        <item name="android:colorAccent">#285A83</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowActionModeOverlay">true</item>
-    </style>
-    <style name="MyDark" parent="@android:style/Theme.Material">
-        <item name="android:colorAccent">#90BCE5</item>
-    </style>
-    <style name="SiddurChoiceButton" parent="@android:style/Widget.Material.Button">
-        <item name="android:background">@drawable/siddur_choice_button</item>
-        <item name="android:textColor">#24313D</item>
-        <item name="android:textSize">17sp</item>
-        <item name="android:gravity">center</item>
-        <item name="android:fontFamily">sans</item>
-        <item name="android:stateListAnimator">@null</item>
-        <item name="android:layout_marginBottom">5dp</item>
-        <item name="android:paddingLeft">6dp</item>
-        <item name="android:paddingRight">6dp</item>
-        <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">false</item>
-    </style>
+<style name="MyLight" parent="@android:style/Theme.Material.Light"><item name="android:fontFamily">sans</item><item name="android:colorPrimary">#183B50</item><item name="android:colorPrimaryDark">#102B3B</item><item name="android:colorAccent">#B08D57</item><item name="android:windowLightStatusBar">true</item><item name="android:statusBarColor">#EAE7E0</item><item name="android:navigationBarColor">#102B3B</item><item name="android:windowActionModeOverlay">true</item></style>
+<style name="MyDark" parent="@android:style/Theme.Material"><item name="android:colorPrimary">#142B3A</item><item name="android:colorPrimaryDark">#0B1B26</item><item name="android:colorAccent">#B9D5E7</item><item name="android:statusBarColor">#0B1B26</item><item name="android:navigationBarColor">#0B1B26</item></style>
+<style name="SiddurChoiceButton" parent="@android:style/Widget.Material.Button"><item name="android:background">@drawable/siddur_choice_button</item><item name="android:textColor">#24313D</item><item name="android:textSize">17sp</item><item name="android:gravity">center</item><item name="android:fontFamily">sans</item><item name="android:stateListAnimator">@null</item><item name="android:layout_marginBottom">5dp</item><item name="android:paddingLeft">6dp</item><item name="android:paddingRight">6dp</item><item name="android:focusable">true</item><item name="android:focusableInTouchMode">false</item></style>
 </resources>

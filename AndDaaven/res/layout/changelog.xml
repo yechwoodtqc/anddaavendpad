@@ -1,24 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/ChangelogLinearLayout"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FAFAF8">
-    <ScrollView
-        android:id="@+id/ChangelogScrollView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:scrollbars="vertical">
-        <TextView
-            android:id="@+id/ChangelogText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="14dp"
-            android:textColor="#202A33"
-            android:textSize="15sp"
-            android:lineSpacingExtra="3dp"
-            android:focusable="true" />
-    </ScrollView>
-</LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/ChangelogLinearLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#FBF8F1">
+<ScrollView android:id="@+id/ChangelogScrollView" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:scrollbars="vertical">
+<TextView android:id="@+id/ChangelogText" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:textColor="#25313A" android:textSize="15sp" android:lineSpacingExtra="4dp" android:focusable="true"/>
+</ScrollView></LinearLayout>

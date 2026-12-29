@@ -1,7 +1,5 @@
 <resources>
-    <style name="MyLight" parent="@android:style/Theme.Holo.Light"/>
-	<style name="MyDark" parent="@android:style/Theme.Holo"/>
-	<style name="MyBlack" parent="@android:style/Theme.Holo">
-			<item name="android:windowBackground">@android:color/black</item>
-	</style>
+<style name="MyLight" parent="@android:style/Theme.Material.Light"><item name="android:fontFamily">sans</item><item name="android:colorPrimary">#183B50</item><item name="android:colorPrimaryDark">#102B3B</item><item name="android:colorAccent">#B08D57</item><item name="android:statusBarColor">#EAE7E0</item><item name="android:navigationBarColor">#102B3B</item><item name="android:windowLightStatusBar">true</item></style>
+<style name="MyDark" parent="@android:style/Theme.Material"><item name="android:colorPrimary">#142B3A</item><item name="android:colorPrimaryDark">#0B1B26</item><item name="android:colorAccent">#B9D5E7</item><item name="android:statusBarColor">#0B1B26</item><item name="android:navigationBarColor">#0B1B26</item></style>
+<style name="MyBlack" parent="@android:style/Theme.Material"><item name="android:windowBackground">@android:color/black</item></style>
 </resources>
