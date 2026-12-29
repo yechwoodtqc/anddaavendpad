@@ -1,18 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-  xmlns:android="http://schemas.android.com/apk/res/android"
-  android:layout_height="fill_parent" android:layout_width="fill_parent">
-	<ScrollView android:scrollbarStyle="outsideInset"
-				android:gravity="fill" 
-				android:layout_height="fill_parent" 
-				android:layout_width="fill_parent" 
-				android:fastScrollEnabled="true" 
-				android:id="@+id/DaavenScroll">
-		<com.saraandshmuel.anddaaven.AndDaavenTextView android:id="@+id/DaavenText" 
-				  android:layout_height="wrap_content" 
-				  android:layout_width="fill_parent" 
-				  android:maxLength="250000" 
-				  android:text="Loading..." 
-				  android:textSize="19sp"/>
-	</ScrollView>
-</RelativeLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAF8">
+
+    <ScrollView
+        android:id="@+id/DaavenScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="false"
+        android:scrollbarStyle="outsideInset"
+        android:fadeScrollbars="false">
+        <com.saraandshmuel.anddaaven.AndDaavenTextView
+            android:id="@+id/DaavenText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLength="250000"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="18dp"
+            android:text="Loading prayer…"
+            android:textColor="#202A33"
+            android:textSize="19sp" />
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/TefillaLoading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#F7F8FA"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#285A83" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Preparing prayer…"
+            android:textColor="#285A83"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
