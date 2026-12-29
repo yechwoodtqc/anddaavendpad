@@ -1,6 +1,9 @@
 package com.saraandshmuel.anddaaven;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.preference.PreferenceManager;
 import android.app.Instrumentation;
 import android.view.KeyEvent;
 import android.view.InputDevice;
@@ -26,7 +29,22 @@ import static org.junit.Assert.assertTrue;
 public class MainMenuDpadTest {
     @Rule
     public ActivityTestRule<AndDaavenSplash> activityRule =
-            new ActivityTestRule<>(AndDaavenSplash.class);
+            new ActivityTestRule<AndDaavenSplash>(AndDaavenSplash.class, false, true) {
+                @Override
+                protected void beforeActivityLaunched() {
+                    Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+                    try {
+                        PackageInfo info = target.getPackageManager()
+                                .getPackageInfo(target.getPackageName(), 0);
+                        // Keep the first-run changelog from covering the navigation fixture.
+                        PreferenceManager.getDefaultSharedPreferences(target).edit()
+                                .putInt("LastRunVersion", info.versionCode).commit();
+                    } catch (Exception e) {
+                        throw new AssertionError("Unable to prepare the D-pad test fixture", e);
+                    }
+                    super.beforeActivityLaunched();
+                }
+            };
 
     private AndDaavenSplash activity() {
         return activityRule.getActivity();
@@ -179,10 +197,28 @@ public class MainMenuDpadTest {
             }
         });
 
+        // Wait for the delayed prayer loader and TextView layout, not an arbitrary sleep.
+        final int[] scrollRange = new int[1];
+        long layoutDeadline = SystemClock.uptimeMillis() + 10000;
+        do {
+            instrumentation.runOnMainSync(new Runnable() {
+                @Override public void run() {
+                    View text = readerScroll[0].getChildAt(0);
+                    scrollRange[0] = text == null ? 0
+                            : text.getHeight() - readerScroll[0].getHeight();
+                }
+            });
+            if (scrollRange[0] > 0) break;
+            Thread.sleep(100);
+        } while (SystemClock.uptimeMillis() < layoutDeadline);
+        assertTrue("Prayer text must finish loading into a scrollable layout; range="
+                + scrollRange[0], scrollRange[0] > 0);
+
         for (int i = 0; i < 5; i++) pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
-                assertTrue("D-pad Down must advance through the prayer text",
+                assertTrue("D-pad Down must advance through the prayer text; range="
+                                + scrollRange[0] + ", y=" + readerScroll[0].getScrollY(),
                         readerScroll[0].getScrollY() > 0);
             }
         });
