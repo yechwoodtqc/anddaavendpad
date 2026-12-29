@@ -43,7 +43,6 @@ jobs:
           disable-animations: true
           disable-linux-hw-accel: true
           script: |
-            set -o pipefail
             echo '=== Emulator device ==='
             adb devices -l
             echo '=== Android boot state ==='
