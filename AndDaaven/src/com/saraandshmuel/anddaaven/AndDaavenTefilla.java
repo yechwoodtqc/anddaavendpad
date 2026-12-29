@@ -261,6 +261,8 @@ GestureDetector.OnGestureListener
 		Log.v(TAG, "findLayoutObjects() beginning");
 		daavenText = (AndDaavenTextView) findViewById(R.id.DaavenText);
 		daavenText.addTextChangedListener(this);
+        daavenText.setFocusable(true);
+        daavenText.setFocusableInTouchMode(true);
 		daavenScroll = (ScrollView) findViewById(R.id.DaavenScroll);
 		Log.v(TAG, "findLayoutObjects() ending");
 	}
@@ -298,7 +300,10 @@ GestureDetector.OnGestureListener
 		if (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
             handleEvent = true;
             if (keyAction == KeyEvent.ACTION_DOWN && isReaderActionBarFocused()) {
-                if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) daavenText.requestFocus();
+                if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    daavenText.requestFocus();
+                    pageDown(1);
+                }
                 return true;
             }
             if (keyAction == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_UP
@@ -542,7 +547,9 @@ GestureDetector.OnGestureListener
 		if (scrollHeight <= 0) calculateScrollHeight();
 		int distance = Math.max(1, (scrollHeight * 2) / 3) * Math.max(1, count);
 		int current = daavenScroll.getScrollY();
-		int max = Math.max(0, daavenText.getHeight() - daavenScroll.getHeight());
+		View content = daavenScroll.getChildAt(0);
+		int max = content == null ? 0
+                : Math.max(0, content.getHeight() - daavenScroll.getHeight());
 		int target = Math.min(max, current + distance);
 		// Hardware D-pad repeats arrive faster than smooth-scroll animations finish.
 		// Apply each page immediately so the next key starts from the real position.
