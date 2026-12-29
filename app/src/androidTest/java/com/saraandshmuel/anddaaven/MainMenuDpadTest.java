@@ -68,6 +68,22 @@ public class MainMenuDpadTest {
         instrumentation.waitForIdleSync();
     }
 
+    private void waitForPrayerFocus(int viewId) throws Exception {
+        long deadline = SystemClock.uptimeMillis() + 3000;
+        while (SystemClock.uptimeMillis() < deadline) {
+            final boolean[] focused = new boolean[1];
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+                @Override public void run() {
+                    View target = activity().findViewById(viewId);
+                    focused[0] = target != null && target.hasFocus();
+                }
+            });
+            if (focused[0]) return;
+            Thread.sleep(50);
+        }
+        assertFocused(viewId);
+    }
+
     private void assertTopMenuFocused() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
             @Override public void run() {
@@ -106,6 +122,7 @@ public class MainMenuDpadTest {
     @Test
     public void upFromFirstPrayerMovesToHeaderAndDownReturnsToFirstPrayer() {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        waitForPrayerFocus(R.id.ShacharitButton);
         assertFocused(R.id.ShacharitButton);
 
         pressDpad(KeyEvent.KEYCODE_DPAD_UP);
@@ -116,8 +133,9 @@ public class MainMenuDpadTest {
     }
 
     @Test
-    public void downVisitsEveryVisibleMainMenuPrayerWithoutFocusDeadEnds() {
+    public void downVisitsEveryVisibleMainMenuPrayerWithoutFocusDeadEnds() throws Exception {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        waitForPrayerFocus(R.id.ShacharitButton);
         int[] visiblePrayerIds = {
             R.id.ShacharitButton,
             R.id.MinchaButton,
@@ -147,7 +165,8 @@ public class MainMenuDpadTest {
     }
 
     @Test
-    public void hiddenFastDayPrayerNeverBecomesTheFocusedTarget() {
+    public void hiddenFastDayPrayerNeverBecomesTheFocusedTarget() throws Exception {
+        waitForPrayerFocus(R.id.ShacharitButton);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
             @Override public void run() {
                 View fastDay = activity().findViewById(R.id.MinchaFastDayButton);
@@ -163,7 +182,8 @@ public class MainMenuDpadTest {
     }
 
     @Test
-    public void dpadNavigationKeepsPrayerListScrollViewAvailable() {
+    public void dpadNavigationKeepsPrayerListScrollViewAvailable() throws Exception {
+        waitForPrayerFocus(R.id.ShacharitButton);
         final ScrollView[] scroll = new ScrollView[1];
         InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
             @Override public void run() {
