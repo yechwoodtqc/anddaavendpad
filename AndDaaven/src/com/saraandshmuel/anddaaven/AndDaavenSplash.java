@@ -243,6 +243,7 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
 		Log.v(TAG, "onClick() ending");
     }
 
+    private ScrollView mainScrollView;
     private Spinner nusachSpinner;
     private Button shacharitButton;
     private Button minchaButton;
