@@ -153,6 +153,30 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         if (previous != null) previous.setNextFocusDownId(previous.getId());
     }
 
+    private boolean focusTopActionBarButton() {
+        int[] actionIds = { R.id.Settings, R.id.About, R.id.NightModeButton,
+                R.id.FeedbackButton, R.id.ChangelogButton, android.R.id.home };
+        for (int id : actionIds) {
+            View candidate = findViewById(id);
+            if (candidate != null && candidate.getVisibility() == View.VISIBLE
+                    && candidate.isShown()) {
+                candidate.setFocusable(true);
+                candidate.setFocusableInTouchMode(true);
+                if (candidate.requestFocus()) return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isTopActionBarFocused() {
+        View focused = getCurrentFocus();
+        if (focused == null) return false;
+        int id = focused.getId();
+        return id == R.id.Settings || id == R.id.About || id == R.id.NightModeButton
+                || id == R.id.FeedbackButton || id == R.id.ChangelogButton
+                || id == android.R.id.home;
+    }
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         int key = event.getKeyCode();
@@ -175,7 +199,17 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         }
         View header = findViewById(R.id.MainHeader);
         if (count == 0) return true;
+
+        // The toolbar is the first navigation row. Down returns to the prayer list.
+        if (isTopActionBarFocused()) {
+            if (key == KeyEvent.KEYCODE_DPAD_DOWN) {
+                visible[0].requestFocus();
+                mainScrollView.scrollTo(0, 0);
+            }
+            return true;
+        }
         if (header != null && header.hasFocus()) {
+            if (key == KeyEvent.KEYCODE_DPAD_UP && focusTopActionBarButton()) return true;
             if (key == KeyEvent.KEYCODE_DPAD_DOWN) {
                 visible[0].requestFocus();
                 mainScrollView.scrollTo(0, 0);
@@ -187,8 +221,8 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
             mainScrollView.scrollTo(0, 0);
             return true;
         }
-        if (key == KeyEvent.KEYCODE_DPAD_UP && focused == 0 && header != null) {
-            header.requestFocus();
+        if (key == KeyEvent.KEYCODE_DPAD_UP && focused == 0) {
+            if (!focusTopActionBarButton() && header != null) header.requestFocus();
             mainScrollView.scrollTo(0, 0);
             return true;
         }
