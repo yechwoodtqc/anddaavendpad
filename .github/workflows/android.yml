@@ -38,7 +38,9 @@ jobs:
           emulator-boot-timeout: 300
           emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -camera-front none -gpu swiftshader_indirect
           disable-animations: true
-          disable-linux-hw-accel: false
+          disable-linux-hw-accel: true
+        env:
+          ANDROID_I_WANT_MY_TCG: yes
           script: |
             adb wait-for-device
             for attempt in $(seq 1 120); do
