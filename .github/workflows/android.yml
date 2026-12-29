@@ -13,6 +13,7 @@ permissions:
 jobs:
   test-and-build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 25
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -25,18 +26,36 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '7.6.4'
+      - name: Build test APKs before starting emulator
+        run: gradle --no-daemon assembleDebug assembleDebugAndroidTest
       - name: Run Android 6 D-pad instrumentation tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 23
+          target: default
           arch: x86
           profile: pixel
-          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -camera-front none
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -camera-front none -gpu swiftshader_indirect
           disable-animations: true
           script: |
+            adb wait-for-device
+            for attempt in $(seq 1 120); do
+              booted=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              if [ "$booted" = "1" ]; then break; fi
+              sleep 2
+            done
+            if [ "$booted" != "1" ]; then
+              echo "Android 6 emulator did not finish booting"
+              adb logcat -d -t 300 || true
+              exit 1
+            fi
             adb shell wm size 240x400
             adb shell wm density 160
-            gradle --no-daemon connectedDebugAndroidTest
+            adb shell settings put system animator_duration_scale 0
+            adb shell settings put system transition_animation_scale 0
+            adb shell settings put system window_animation_scale 0
+            timeout --signal=TERM --kill-after=30s 12m gradle --no-daemon --stacktrace connectedDebugAndroidTest
       - name: Build Android 6 compatible APK
         run: gradle --no-daemon assembleDebug
       - name: Upload debug APK
