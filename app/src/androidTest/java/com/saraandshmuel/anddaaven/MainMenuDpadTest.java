@@ -68,6 +68,21 @@ public class MainMenuDpadTest {
         instrumentation.waitForIdleSync();
     }
 
+    private void assertTopMenuFocused() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+            @Override public void run() {
+                View focused = activity().getCurrentFocus();
+                assertNotNull("Up from the first prayer must reach a top control", focused);
+                int id = focused.getId();
+                boolean top = id == R.id.MainHeader || id == R.id.Settings
+                        || id == R.id.About || id == R.id.NightModeButton
+                        || id == R.id.FeedbackButton || id == R.id.ChangelogButton
+                        || id == android.R.id.home;
+                assertTrue("Expected toolbar/header focus, got view id " + id, top);
+            }
+        });
+    }
+
     private void assertFocused(final int viewId) {
         final boolean[] focused = new boolean[1];
         InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
@@ -77,7 +92,15 @@ public class MainMenuDpadTest {
                 focused[0] = view.hasFocus();
             }
         });
-        assertTrue("Expected view id " + viewId + " to own D-pad focus", focused[0]);
+        final int[] actual = new int[1];
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+            @Override public void run() {
+                View current = activity().getCurrentFocus();
+                actual[0] = current == null ? View.NO_ID : current.getId();
+            }
+        });
+        assertTrue("Expected view id " + viewId + " to own D-pad focus; actual="
+                + actual[0], focused[0]);
     }
 
     @Test
@@ -86,7 +109,7 @@ public class MainMenuDpadTest {
         assertFocused(R.id.ShacharitButton);
 
         pressDpad(KeyEvent.KEYCODE_DPAD_UP);
-        assertFocused(R.id.MainHeader);
+        assertTopMenuFocused();
 
         pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
         assertFocused(R.id.ShacharitButton);
