@@ -479,19 +479,27 @@ GestureDetector.OnGestureListener
 
 	public void pageDown(int count) {
 		Log.v(TAG, "pageDown(" + count + ") beginning");
-        int page = Math.max(1, (scrollHeight * 2) / 3);
-        int max = Math.max(0, daavenText.getHeight() - daavenScroll.getHeight());
+        int viewport = daavenScroll.getHeight() - daavenScroll.getPaddingTop()
+                - daavenScroll.getPaddingBottom();
+        int page = Math.max(1, (viewport * 4) / 5);
+        int contentHeight = daavenScroll.getChildAt(0).getHeight();
+        int max = Math.max(0, contentHeight - daavenScroll.getHeight());
         int target = Math.min(max, daavenScroll.getScrollY() + page * Math.max(1, count));
-        daavenScroll.smoothScrollTo(0, target);
-		Log.v(TAG, "pageDown() ending at " + target);
+        // D-pad paging is immediate: queued smooth scrolls can interrupt one
+        // another and make the beginning/end impossible to reach reliably.
+        daavenScroll.scrollTo(0, target);
+		Log.v(TAG, "pageDown() ending at " + target + " max=" + max);
 	}
 
 	public void pageUp(int count) {
 		Log.v(TAG, "pageUp(" + count + ") beginning");
-        int page = Math.max(1, (scrollHeight * 2) / 3);
-        int target = Math.max(0, daavenScroll.getScrollY() - page * Math.max(1, count));
-        if (target == 0) daavenScroll.scrollTo(0, 0);
-        else daavenScroll.smoothScrollTo(0, target);
+        int viewport = daavenScroll.getHeight() - daavenScroll.getPaddingTop()
+                - daavenScroll.getPaddingBottom();
+        int page = Math.max(1, (viewport * 4) / 5);
+        int current = daavenScroll.getScrollY();
+        int distance = page * Math.max(1, count);
+        int target = current <= distance ? 0 : current - distance;
+        daavenScroll.scrollTo(0, target);
 		Log.v(TAG, "pageUp() ending at " + target);
 	}
 
