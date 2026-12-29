@@ -1,6 +1,7 @@
 package com.saraandshmuel.anddaaven;
 
 import android.app.Activity;
+import android.os.Looper;
 import android.util.Log;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -28,17 +29,35 @@ public class AndDaavenTefillaView extends AndDaavenBaseView
 		Log.v(TAG, "findLayoutObjects() ending");
 	}
 	
-	public void setDaavenText(CharSequence text) {
+	public void setDaavenText(final CharSequence text) {
 		Log.v(TAG, "setDaavenText() beginning");
-		daavenText.setText(text);
-		daavenText.requestLayout();
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            daavenText.setText(text);
+            daavenText.requestLayout();
+        } else {
+            activity.runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    daavenText.setText(text);
+                    daavenText.requestLayout();
+                }
+            });
+        }
 		Log.v(TAG, "setDaavenText() ending");
 	}
 	
-	public void setDaavenText(CharSequence text, BufferType type) {
+	public void setDaavenText(final CharSequence text, final BufferType type) {
 		Log.v(TAG, "setDaavenText() beginning");
-		daavenText.setText(text, type);
-		daavenText.requestLayout();
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            daavenText.setText(text, type);
+            daavenText.requestLayout();
+        } else {
+            activity.runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    daavenText.setText(text, type);
+                    daavenText.requestLayout();
+                }
+            });
+        }
 		Log.v(TAG, "setDaavenText() ending");
 	}
 	
