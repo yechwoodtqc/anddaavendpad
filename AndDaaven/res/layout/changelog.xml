@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:layout_width="fill_parent" 
-	android:layout_height="fill_parent" 
-	android:orientation="vertical"
-	xmlns:android="http://schemas.android.com/apk/res/android" 
-	android:id="@+id/ChangelogLinearLayout">
-    <ScrollView android:id="@+id/ChangelogScrollView"
-		android:layout_width="fill_parent"
-		android:layout_height="wrap_content"
-		android:scrollbars="vertical"
-		android:fillViewport="true">
-    	<WebView android:id="@+id/ChangelogHtmlView"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"/>
-   	</ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ChangelogLinearLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAFAF8">
+    <ScrollView
+        android:id="@+id/ChangelogScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="vertical">
+        <TextView
+            android:id="@+id/ChangelogText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="14dp"
+            android:textColor="#202A33"
+            android:textSize="15sp"
+            android:lineSpacingExtra="3dp"
+            android:focusable="true" />
+    </ScrollView>
 </LinearLayout>
