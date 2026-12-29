@@ -120,7 +120,7 @@ public class MainMenuDpadTest {
     }
 
     @Test
-    public void upFromFirstPrayerMovesToHeaderAndDownReturnsToFirstPrayer() {
+    public void upFromFirstPrayerMovesToHeaderAndDownReturnsToFirstPrayer() throws Exception {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
         waitForPrayerFocus(R.id.ShacharitButton);
         assertFocused(R.id.ShacharitButton);
