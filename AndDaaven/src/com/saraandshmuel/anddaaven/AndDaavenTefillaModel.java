@@ -259,8 +259,12 @@ public class AndDaavenTefillaModel extends AndDaavenBaseModel implements TagHand
 			// };
 			// });
 		} catch (IOException e) {
-			Toast.makeText(context, "Caught an exception: " + e.getMessage(),
-					Toast.LENGTH_SHORT).show();
+			new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+                @Override public void run() {
+                    Toast.makeText(context, "Caught an exception: " + e.getMessage(),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
 			er.addCustomData("IOException.getMessage", e.getMessage());
 			er.handleException(e);
 		}
@@ -349,8 +353,12 @@ public class AndDaavenTefillaModel extends AndDaavenBaseModel implements TagHand
 			// };
 			// });
 		} catch (IOException e) {
-			Toast.makeText(context, "Caught an exception: " + e.getMessage(),
-					Toast.LENGTH_SHORT).show();
+			new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+                @Override public void run() {
+                    Toast.makeText(context, "Caught an exception: " + e.getMessage(),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
 			er.addCustomData("IOException.getMessage", e.getMessage());
 			er.handleException(e);
 		}
