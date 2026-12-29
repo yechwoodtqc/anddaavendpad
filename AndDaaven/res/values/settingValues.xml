@@ -8,7 +8,7 @@
 
 <string name="ShowNikudKey">ShowNikud</string>
 <string name="ShowNikudTitle">Show Nekudos</string>
-<string name="ShowNikudSummary">Controls whether or not Nikud is displayed</string>
+<string name="ShowNikudSummary">Controls whether or not Nekudos are displayed</string>
 <string name="ShowNikudSummaryOn">Nekudos will be displayed</string>
 <string name="ShowNikudSummaryOff">Nekudos will not be displayed</string>
 <string name="ShowMetegKey">ShowMeteg</string>
@@ -77,12 +77,12 @@
 </string-array>
 <string name="PageDownKey">PageDown</string>
 <string name="PageDownTitle">Scroll by Screen</string>
-<string name="PageDownSummary">Controls whether or not text is scrolls a screen at a time</string>
+<string name="PageDownSummary">Controls whether the Tefillah scrolls one screen at a time</string>
 <string name="PageDownSummaryOn">Tefillah will scroll a screen at a time when up/down is pressed</string>
 <string name="PageDownSummaryOff">Tefillah will scroll as usual</string>
 <string name="SectionJumpKey">SectionJump</string>
 <string name="SectionJumpTitle">Section Jump</string>
-<string name="SectionJumpSummary">Controls whether or not text is scrolls a screen at a time</string>
+<string name="SectionJumpSummary">Controls whether the Tefillah scrolls one screen at a time</string>
 <string name="SectionJumpSummaryOn">Jump sections by pressing right/left</string>
 <string name="SectionJumpSummaryOff">Right/left will be ignored</string>
 <string name="SectionNameKey">SectionName</string>
@@ -91,8 +91,8 @@
 <string name="SectionNameSummaryOn">Section names will be shown</string>
 <string name="SectionNameSummaryOff">Section names will not be shown</string>
 <string name="SettingInTefillaKey">SettingInTefilla</string>
-<string name="SettingInTefillaTitle">Show Settings Menu in Tefilla</string>
-<string name="SettingInTefillaSummary">Controls whether or not the settings menu is displayed on the tefilla screen</string>
+<string name="SettingInTefillaTitle">Show Settings Menu in Tefillah</string>
+<string name="SettingInTefillaSummary">Controls whether or not the settings menu is displayed on the Tefillah screen</string>
 <string name="SettingInTefillaSummaryOn">Settings menu will be displayed on the tefilla screen</string>
 <string name="SettingInTefillaSummaryOff">Settings menu will not be displayed on the tefilla screen</string>
 <string name="TapToScrollKey">TapToScroll</string>
@@ -112,7 +112,7 @@
 <string name="AutoIndexMinchaSummaryOn">Opening Minchah will automatically show index</string>
 <string name="AutoIndexMinchaSummaryOff">Opening Minchah will show the beginning of the text</string>
 <string name="AutoIndexMaarivKey">AutoIndexMaariv</string>
-<string name="AutoIndexMaarivTitle">Auto-show index for </string>
+<string name="AutoIndexMaarivTitle">Auto-show index for Maariv</string>
 <string name="AutoIndexMaarivSummary">Automatically show index when opening Maariv</string>
 <string name="AutoIndexMaarivSummaryOn">Opening Maariv will automatically show index</string>
 <string name="AutoIndexMaarivSummaryOff">Opening Maariv will show the beginning of the text</string>
