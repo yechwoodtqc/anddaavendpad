@@ -173,9 +173,22 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
             if (button.hasFocus()) focused = count;
             visible[count++] = button;
         }
+        View header = findViewById(R.id.MainHeader);
         if (count == 0) return true;
+        if (header != null && header.hasFocus()) {
+            if (key == KeyEvent.KEYCODE_DPAD_DOWN) {
+                visible[0].requestFocus();
+                mainScrollView.scrollTo(0, 0);
+            }
+            return true;
+        }
         if (focused < 0) {
             visible[0].requestFocus();
+            mainScrollView.scrollTo(0, 0);
+            return true;
+        }
+        if (key == KeyEvent.KEYCODE_DPAD_UP && focused == 0 && header != null) {
+            header.requestFocus();
             mainScrollView.scrollTo(0, 0);
             return true;
         }
