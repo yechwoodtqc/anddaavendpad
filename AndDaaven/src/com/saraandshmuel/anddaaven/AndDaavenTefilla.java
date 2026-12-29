@@ -109,9 +109,12 @@ GestureDetector.OnGestureListener
                 daavenText.post(new Runnable() {
                     @Override public void run() {
                         if (loading != null) loading.setVisibility(View.GONE);
-                        daavenScroll.setFocusable(true);
-                        daavenScroll.setFocusableInTouchMode(true);
-                        daavenScroll.requestFocus();
+                        // Make the actual prayer text the reader's starting focus.
+                        // This prevents the action-bar home item or loading cover from
+                        // retaining D-pad focus after the asynchronous load completes.
+                        daavenText.setFocusable(true);
+                        daavenText.setFocusableInTouchMode(true);
+                        daavenText.requestFocus();
                     }
                 });
             }
