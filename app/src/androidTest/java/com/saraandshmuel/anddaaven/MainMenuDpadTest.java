@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.view.KeyEvent;
 import android.view.View;
+import android.app.UiAutomation;
+import android.os.SystemClock;
 import android.widget.ScrollView;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -30,8 +32,18 @@ public class MainMenuDpadTest {
     }
 
     private void pressDpad(final int keyCode) {
-        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(keyCode);
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        UiAutomation automation = instrumentation.getUiAutomation();
+        long downTime = SystemClock.uptimeMillis();
+        KeyEvent down = new KeyEvent(downTime, downTime,
+                KeyEvent.ACTION_DOWN, keyCode, 0);
+        KeyEvent up = new KeyEvent(downTime, SystemClock.uptimeMillis(),
+                KeyEvent.ACTION_UP, keyCode, 0);
+        assertTrue("Instrumentation must inject the D-pad down event",
+                automation.injectInputEvent(down, true));
+        assertTrue("Instrumentation must inject the D-pad up event",
+                automation.injectInputEvent(up, true));
+        instrumentation.waitForIdleSync();
     }
 
     private void assertFocused(final int viewId) {
@@ -139,7 +151,7 @@ public class MainMenuDpadTest {
     public void prayerScreenDpadPagesDownAndReturnsExactlyToTop() throws Exception {
         final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
         final Instrumentation.ActivityMonitor monitor =
-                instrumentation.addMonitor(AndDaavenTefilla.class.getName(), null, false);
+                instrumentation.addMonitor(AndDaavenTefillaIcs.class.getName(), null, false);
 
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
