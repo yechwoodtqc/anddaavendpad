@@ -1,6 +1,7 @@
 package com.saraandshmuel.anddaaven;
 
 import android.app.Activity;
+import android.app.Instrumentation;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.ScrollView;
@@ -133,4 +134,51 @@ public class MainMenuDpadTest {
             }
         });
     }
+
+    @Test
+    public void prayerScreenDpadPagesDownAndReturnsExactlyToTop() throws Exception {
+        final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        final Instrumentation.ActivityMonitor monitor =
+                instrumentation.addMonitor(AndDaavenTefilla.class.getName(), null, false);
+
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                View firstPrayer = activity().findViewById(R.id.ShacharitButton);
+                assertNotNull(firstPrayer);
+                firstPrayer.performClick();
+            }
+        });
+
+        Activity launched = instrumentation.waitForMonitorWithTimeout(monitor, 10000);
+        assertNotNull("Opening Shacharis must launch the prayer reader", launched);
+        instrumentation.waitForIdleSync();
+        Thread.sleep(500); // allow the reader's short loading handoff to finish
+        instrumentation.waitForIdleSync();
+
+        final ScrollView[] readerScroll = new ScrollView[1];
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                readerScroll[0] = (ScrollView) launched.findViewById(R.id.DaavenScroll);
+                assertNotNull("Prayer reader must expose its scroll container", readerScroll[0]);
+            }
+        });
+
+        for (int i = 0; i < 5; i++) pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                assertTrue("D-pad Down must advance through the prayer text",
+                        readerScroll[0].getScrollY() > 0);
+            }
+        });
+
+        for (int i = 0; i < 10; i++) pressDpad(KeyEvent.KEYCODE_DPAD_UP);
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                assertEquals("Repeated D-pad Up must reliably reach the first line",
+                        0, readerScroll[0].getScrollY());
+            }
+        });
+        instrumentation.removeMonitor(monitor);
+    }
+
 }
