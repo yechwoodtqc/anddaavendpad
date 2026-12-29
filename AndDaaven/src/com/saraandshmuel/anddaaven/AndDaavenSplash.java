@@ -139,49 +139,24 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         Button[] buttons = new Button[] { shacharitButton, minchaButton,
             minchaFastDayButton, maarivButton, berachotButton,
             kiddushLevanaButton, chanukkaButton, estherButton };
-        Button first = null;
-        Button previous = null;
+        Button[] visible = new Button[buttons.length];
+        int visibleCount = 0;
+        int focused = -1;
         for (Button button : buttons) {
             if (button.getVisibility() != View.VISIBLE) continue;
-            if (first == null) first = button;
-            button.setNextFocusUpId(previous == null ? button.getId() : previous.getId());
-            if (previous != null) previous.setNextFocusDownId(button.getId());
-            previous = button;
+            if (button.hasFocus()) focused = visibleCount;
+            visible[visibleCount++] = button;
         }
-        if (previous != null) previous.setNextFocusDownId(previous.getId());
-    }
-
-    @Override
-    public boolean dispatchKeyEvent(KeyEvent event) {
-        int key = event.getKeyCode();
-        if (key != KeyEvent.KEYCODE_DPAD_UP && key != KeyEvent.KEYCODE_DPAD_DOWN) {
-            return super.dispatchKeyEvent(event);
-        }
-        // Own vertical navigation instead of relying on Android's geometric
-        // focus search. On this small screen that search can scroll the first
-        // row/header out of view and leave the user with no path back up.
-        if (event.getAction() == KeyEvent.ACTION_UP) return true;
-        if (event.getAction() != KeyEvent.ACTION_DOWN) return true;
-
-        Button[] buttons = new Button[] { shacharitButton, minchaButton,
-            minchaFastDayButton, maarivButton, berachotButton,
-            kiddushLevanaButton, chanukkaButton, estherButton };
-        int focused = -1;
-        int last = -1;
-        for (int i = 0; i < buttons.length; i++) {
-            if (buttons[i].getVisibility() != View.VISIBLE) continue;
-            last = i;
-            if (buttons[i].hasFocus()) focused = i;
-        }
+        if (visibleCount == 0) return true;
         if (focused < 0) {
-            shacharitButton.requestFocus();
+            visible[0].requestFocus();
             mainScrollView.scrollTo(0, 0);
             return true;
         }
 
         int targetIndex = key == KeyEvent.KEYCODE_DPAD_UP
-                ? Math.max(0, focused - 1) : Math.min(last, focused + 1);
-        Button target = buttons[targetIndex];
+                ? Math.max(0, focused - 1) : Math.min(visibleCount - 1, focused + 1);
+        Button target = visible[targetIndex];
         target.requestFocus();
 
         if (targetIndex == 0) {
