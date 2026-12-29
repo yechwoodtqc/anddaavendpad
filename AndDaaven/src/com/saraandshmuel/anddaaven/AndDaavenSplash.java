@@ -123,14 +123,14 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         configurePrayerFocusOrder();
         // Action-bar menu items can claim initial focus after onCreate. Reassert
         // the first prayer only after the decor and toolbar have finished attaching.
-        getWindow().getDecorView().postDelayed(new Runnable() {
+        mainScrollView.post(new Runnable() {
             @Override public void run() {
                 mainScrollView.scrollTo(0, 0);
                 shacharitButton.setFocusable(true);
                 shacharitButton.setFocusableInTouchMode(true);
                 shacharitButton.requestFocus();
             }
-        }, 300);
+        });
 
 	// Add the version number to the title bar
 		setTitle(getTitle() + " " + AndDaavenBaseModel.getVersion(this));
@@ -231,7 +231,7 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         if (key == KeyEvent.KEYCODE_DPAD_UP && focused == 0) {
             // Prefer a visible toolbar action. If all actions are collapsed,
             // use the header as a stable focus stop; another Up opens overflow.
-            if (!focusTopActionBarButton() && header != null) header.requestFocus();
+            if (!focusTopActionBarButton()) openOptionsMenu();
             mainScrollView.scrollTo(0, 0);
             return true;
         }
