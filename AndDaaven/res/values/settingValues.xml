@@ -56,7 +56,7 @@
 <string name="FontSizeTitle">Text Size</string>
 <string name="FontSizeSummary">Controls the size of the font used to display the Tefillah</string>
 <string name="FontSizeDialogTitle">Select font size…</string>
-<string name="FontSizeDialogMessage">Selects the font size used to display Tefilla</string>
+<string name="FontSizeDialogMessage">Selects the font size used to display the Tefillah</string>
 <string-array name="FontSizes">
 	<item>10</item>
 	<item>12</item>
@@ -77,14 +77,14 @@
 </string-array>
 <string name="PageDownKey">PageDown</string>
 <string name="PageDownTitle">Scroll by Screen</string>
-<string name="PageDownSummary">Controls whether the Tefillah scrolls one screen at a time</string>
-<string name="PageDownSummaryOn">Tefillah will scroll a screen at a time when up/down is pressed</string>
-<string name="PageDownSummaryOff">Tefillah will scroll as usual</string>
+<string name="PageDownSummary">Controls whether Up/Down scrolls the Tefillah one screen at a time</string>
+<string name="PageDownSummaryOn">Use Up/Down to scroll one screen at a time</string>
+<string name="PageDownSummaryOff">Use the normal scrolling behavior</string>
 <string name="SectionJumpKey">SectionJump</string>
 <string name="SectionJumpTitle">Section Jump</string>
-<string name="SectionJumpSummary">Controls whether the Tefillah scrolls one screen at a time</string>
-<string name="SectionJumpSummaryOn">Jump sections by pressing right/left</string>
-<string name="SectionJumpSummaryOff">Right/left will be ignored</string>
+<string name="SectionJumpSummary">Controls whether Up/Down scrolls the Tefillah one screen at a time</string>
+<string name="SectionJumpSummaryOn">Use Left/Right to move between Tefillah sections</string>
+<string name="SectionJumpSummaryOff">Left/Right will not jump between sections</string>
 <string name="SectionNameKey">SectionName</string>
 <string name="SectionNameTitle">Section Names</string>
 <string name="SectionNameSummary">Controls whether or not section names are shown</string>
@@ -93,8 +93,8 @@
 <string name="SettingInTefillaKey">SettingInTefilla</string>
 <string name="SettingInTefillaTitle">Show Settings Menu in Tefillah</string>
 <string name="SettingInTefillaSummary">Controls whether or not the settings menu is displayed on the Tefillah screen</string>
-<string name="SettingInTefillaSummaryOn">Settings menu will be displayed on the tefilla screen</string>
-<string name="SettingInTefillaSummaryOff">Settings menu will not be displayed on the tefilla screen</string>
+<string name="SettingInTefillaSummaryOn">Settings menu will be displayed on the Tefillah screen</string>
+<string name="SettingInTefillaSummaryOff">Settings menu will not be displayed on the Tefillah screen</string>
 <string name="TapToScrollKey">TapToScroll</string>
 <string name="TapToScrollTitle">Enable Tap-to-scroll</string>
 <string name="TapToScrollSummary">Controls whether or not the screen scrolls in response to taps</string>
