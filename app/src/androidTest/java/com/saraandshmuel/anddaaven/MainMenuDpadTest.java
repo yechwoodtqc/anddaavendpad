@@ -1,0 +1,136 @@
+package com.saraandshmuel.anddaaven;
+
+import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.ScrollView;
+
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.rule.ActivityTestRule;
+import androidx.test.platform.app.InstrumentationRegistry;
+
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+/** Hardware-key regression coverage for the LG Exalt's non-touch D-pad flow. */
+@RunWith(AndroidJUnit4.class)
+public class MainMenuDpadTest {
+    @Rule
+    public ActivityTestRule<AndDaavenSplash> activityRule =
+            new ActivityTestRule<>(AndDaavenSplash.class);
+
+    private AndDaavenSplash activity() {
+        return activityRule.getActivity();
+    }
+
+    private void pressDpad(final int keyCode) {
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(keyCode);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+    }
+
+    private void assertFocused(final int viewId) {
+        final boolean[] focused = new boolean[1];
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+            @Override public void run() {
+                View view = activity().findViewById(viewId);
+                assertNotNull("Expected navigation target to exist", view);
+                focused[0] = view.hasFocus();
+            }
+        });
+        assertTrue("Expected view id " + viewId + " to own D-pad focus", focused[0]);
+    }
+
+    @Test
+    public void upFromFirstPrayerMovesToHeaderAndDownReturnsToFirstPrayer() {
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        assertFocused(R.id.ShacharitButton);
+
+        pressDpad(KeyEvent.KEYCODE_DPAD_UP);
+        assertFocused(R.id.MainHeader);
+
+        pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
+        assertFocused(R.id.ShacharitButton);
+    }
+
+    @Test
+    public void downVisitsEveryVisibleMainMenuPrayerWithoutFocusDeadEnds() {
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        int[] visiblePrayerIds = {
+            R.id.ShacharitButton,
+            R.id.MinchaButton,
+            R.id.MaarivButton,
+            R.id.BerachotButton,
+            R.id.KiddushLevanaButton,
+            R.id.ChanukkaButton,
+            R.id.EstherButton
+        };
+
+        for (int i = 0; i < visiblePrayerIds.length; i++) {
+            assertFocused(visiblePrayerIds[i]);
+            if (i + 1 < visiblePrayerIds.length) {
+                pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
+            }
+        }
+
+        // Down at the final row must remain on a valid row, not lose focus.
+        pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
+        assertFocused(R.id.EstherButton);
+
+        // Up must walk back through the menu to the first prayer.
+        for (int i = visiblePrayerIds.length - 2; i >= 0; i--) {
+            pressDpad(KeyEvent.KEYCODE_DPAD_UP);
+            assertFocused(visiblePrayerIds[i]);
+        }
+    }
+
+    @Test
+    public void hiddenFastDayPrayerNeverBecomesTheFocusedTarget() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+            @Override public void run() {
+                View fastDay = activity().findViewById(R.id.MinchaFastDayButton);
+                assertNotNull(fastDay);
+                assertEquals(View.GONE, fastDay.getVisibility());
+            }
+        });
+
+        pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
+        assertFocused(R.id.MinchaButton);
+        pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
+        assertFocused(R.id.MaarivButton);
+    }
+
+    @Test
+    public void dpadNavigationKeepsPrayerListScrollViewAvailable() {
+        final ScrollView[] scroll = new ScrollView[1];
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+            @Override public void run() {
+                scroll[0] = (ScrollView) activity().findViewById(R.id.MainScreenScrollView);
+                assertNotNull(scroll[0]);
+                assertTrue(scroll[0].isEnabled());
+            }
+        });
+
+        int[] visiblePrayerIds = {
+            R.id.ShacharitButton, R.id.MinchaButton, R.id.MaarivButton,
+            R.id.BerachotButton, R.id.KiddushLevanaButton,
+            R.id.ChanukkaButton, R.id.EstherButton
+        };
+        for (int i = 1; i < visiblePrayerIds.length; i++) {
+            pressDpad(KeyEvent.KEYCODE_DPAD_DOWN);
+            assertFocused(visiblePrayerIds[i]);
+        }
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
+            @Override public void run() {
+                assertTrue("The last menu row should be within the scrollable content",
+                        scroll[0].getChildAt(0).getHeight() >= scroll[0].getHeight()
+                                || scroll[0].getScrollY() > 0);
+            }
+        });
+    }
+}
