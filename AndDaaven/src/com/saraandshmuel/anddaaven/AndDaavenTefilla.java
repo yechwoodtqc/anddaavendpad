@@ -323,23 +323,25 @@ GestureDetector.OnGestureListener
             handleEvent = true;
         }
 
-		if (!volumeButtonCode.equals("IGNORE")
-				&& (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) {
-			handleEvent = true;
-			if (volumeButtonCode.equals("PAGE")) {
-				if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-					keyCode = KeyEvent.KEYCODE_DPAD_UP;
-				} else {
-					keyCode = KeyEvent.KEYCODE_DPAD_DOWN;
-				}
-			} else if (volumeButtonCode.equals("SECTION")) {
-				if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-					keyCode = KeyEvent.KEYCODE_DPAD_LEFT;
-				} else {
-					keyCode = KeyEvent.KEYCODE_DPAD_RIGHT;
-				}
-			}
-		}
+        boolean volumeSectionKey = false;
+        if (!volumeButtonCode.equals("IGNORE")
+                && (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) {
+            handleEvent = true;
+            if (volumeButtonCode.equals("PAGE")) {
+                if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+                    keyCode = KeyEvent.KEYCODE_DPAD_UP;
+                } else {
+                    keyCode = KeyEvent.KEYCODE_DPAD_DOWN;
+                }
+            } else if (volumeButtonCode.equals("SECTION")) {
+                volumeSectionKey = true;
+                if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+                    keyCode = KeyEvent.KEYCODE_DPAD_LEFT;
+                } else {
+                    keyCode = KeyEvent.KEYCODE_DPAD_RIGHT;
+                }
+            }
+        }
 
 		if (!handleEvent) {
 			Log.v(TAG, "findLayoutObjects() about to return early");
@@ -370,7 +372,7 @@ GestureDetector.OnGestureListener
 				result = true;
 				break;
             case KeyEvent.KEYCODE_DPAD_LEFT:
-                if ((event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
+                if (volumeSectionKey || (event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
                     count = -count;
                     jumpSection(count);
                     result = true;
@@ -379,7 +381,7 @@ GestureDetector.OnGestureListener
                 }
                 break;
             case KeyEvent.KEYCODE_DPAD_RIGHT:
-                if ((event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
+                if (volumeSectionKey || (event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
                     jumpSection(count);
                     result = true;
                 } else {
