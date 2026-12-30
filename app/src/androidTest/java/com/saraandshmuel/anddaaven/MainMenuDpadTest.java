@@ -330,18 +330,19 @@ public class MainMenuDpadTest {
         final AndDaavenTefilla reader = (AndDaavenTefilla) launched;
         final View prayerText = reader.findViewById(R.id.DaavenText);
         long deadline = SystemClock.uptimeMillis() + 10000;
-        while (SystemClock.uptimeMillis() < deadline) {
-            final boolean[] ready = new boolean[1];
+        final boolean[] readerReady = new boolean[1];
+        while (SystemClock.uptimeMillis() < deadline && !readerReady[0]) {
             instrumentation.runOnMainSync(new Runnable() {
                 @Override public void run() {
-                    ready[0] = prayerText.getHeight() > reader.findViewById(R.id.DaavenScroll).getHeight()
+                    readerReady[0] = prayerText.getHeight()
+                            > reader.findViewById(R.id.DaavenScroll).getHeight()
                             && ((android.widget.TextView) prayerText).getLayout() != null;
                     prayerText.requestFocus();
                 }
             });
-            if (ready[0]) break;
-            Thread.sleep(100);
+            if (!readerReady[0]) Thread.sleep(100);
         }
+        assertTrue("Prayer text must be laid out before testing section keys", readerReady[0]);
         final int[] initialY = new int[1];
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
@@ -378,6 +379,19 @@ public class MainMenuDpadTest {
         final Activity launched = instrumentation.waitForMonitorWithTimeout(monitor, 10000);
         assertNotNull("Prayer reader must launch", launched);
         final AndDaavenTefilla reader = (AndDaavenTefilla) launched;
+        final boolean[] readerReady = new boolean[1];
+        long layoutDeadline = SystemClock.uptimeMillis() + 10000;
+        while (SystemClock.uptimeMillis() < layoutDeadline && !readerReady[0]) {
+            instrumentation.runOnMainSync(new Runnable() {
+                @Override public void run() {
+                    View text = reader.findViewById(R.id.DaavenText);
+                    ScrollView scroll = (ScrollView) reader.findViewById(R.id.DaavenScroll);
+                    readerReady[0] = text.getHeight() > scroll.getHeight();
+                }
+            });
+            if (!readerReady[0]) Thread.sleep(100);
+        }
+        assertTrue("Prayer text must load before opening its index", readerReady[0]);
         final android.app.AlertDialog[] dialog = new android.app.AlertDialog[1];
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
