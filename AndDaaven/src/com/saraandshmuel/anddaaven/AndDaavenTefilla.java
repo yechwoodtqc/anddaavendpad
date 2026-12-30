@@ -312,10 +312,16 @@ GestureDetector.OnGestureListener
             }
 		}
 
-		if (sectionJump
-				&& (keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT)) {
-			handleEvent = true;
-		}
+        // Section navigation is an explicit Shift+Left/Right chord while the
+        // prayer text owns focus. Plain Left/Right must remain normal D-pad
+        // focus navigation through the toolbar and other controls.
+        boolean shiftedSectionKey = (event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0
+                && (keyCode == KeyEvent.KEYCODE_DPAD_LEFT
+                    || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT);
+        if (sectionJump && daavenText != null && daavenText.hasFocus()
+                && shiftedSectionKey) {
+            handleEvent = true;
+        }
 
 		if (!volumeButtonCode.equals("IGNORE")
 				&& (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) {
@@ -363,13 +369,23 @@ GestureDetector.OnGestureListener
 				pageDown(count);
 				result = true;
 				break;
-			case KeyEvent.KEYCODE_DPAD_LEFT:
-				count = -count;
-				// intentional pass-through
-			case KeyEvent.KEYCODE_DPAD_RIGHT:
-				jumpSection(count);
-				result = true;
-				break;
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+                if ((event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
+                    count = -count;
+                    jumpSection(count);
+                    result = true;
+                } else {
+                    result = super.dispatchKeyEvent(event);
+                }
+                break;
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                if ((event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
+                    jumpSection(count);
+                    result = true;
+                } else {
+                    result = super.dispatchKeyEvent(event);
+                }
+                break;
 			default:
 				result = super.dispatchKeyEvent(event);
 			}
@@ -677,22 +693,37 @@ GestureDetector.OnGestureListener
 	}
 
 	public void onClick(DialogInterface dialog, int which) {
-		Log.v(TAG, "onClick(dialog," + which + ") beginning");
-		Log.d(TAG, "Jump to index section " + which);
-		Layout layout = daavenText.getLayout();
-		if (layout != null) {
-			int newOffset = model.getSectionOffsets().get(which);
-			int newLine = layout.getLineForOffset(newOffset);
-			int newY = layout.getLineTop(newLine);
-			daavenScroll.scrollTo(0, newY);
-			Log.d(TAG, "Scrolling to offset=" + newOffset + ", section="
-					+ which + ", line=" + newLine + ", y=" + newY);
-		} else {
-			Toast.makeText(this, "Cannot jump; layout was null",
-					Toast.LENGTH_SHORT).show();
-		}
-		Log.v(TAG, "onClick() about to return");
-	}
+        Log.v(TAG, "onClick(dialog," + which + ") beginning");
+        jumpToSectionIndex(which);
+        Log.v(TAG, "onClick() about to return");
+	} 
+
+    private void jumpToSectionIndex(final int index) {
+        final ArrayList<Integer> offsets = model.getSectionOffsets();
+        if (index < 0 || index >= offsets.size()) {
+            Log.w(TAG, "Ignoring invalid section index " + index
+                    + " (available=" + offsets.size() + ")");
+            return;
+        }
+        daavenText.requestFocus();
+        daavenText.post(new Runnable() {
+            @Override public void run() {
+                Layout layout = daavenText.getLayout();
+                if (layout == null) {
+                    Log.w(TAG, "Cannot jump to index; text layout is not ready");
+                    return;
+                }
+                int offset = Math.max(0, Math.min(offsets.get(index),
+                        daavenText.getText().length()));
+                int line = layout.getLineForOffset(offset);
+                int y = layout.getLineTop(line);
+                daavenScroll.scrollTo(0, y);
+                daavenText.requestFocus();
+                Log.d(TAG, "Index jump: section=" + index + ", offset="
+                        + offset + ", line=" + line + ", y=" + y);
+            }
+        });
+    }
 
 	public void onSharedPreferenceChanged(SharedPreferences sharedPreferences,
 			String key) {
