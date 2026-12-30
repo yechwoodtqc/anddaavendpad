@@ -335,7 +335,7 @@ public class MainMenuDpadTest {
             instrumentation.runOnMainSync(new Runnable() {
                 @Override public void run() {
                     ready[0] = prayerText.getHeight() > reader.findViewById(R.id.DaavenScroll).getHeight()
-                            && prayerText.getLayout() != null;
+                            && ((android.widget.TextView) prayerText).getLayout() != null;
                     prayerText.requestFocus();
                 }
             });
