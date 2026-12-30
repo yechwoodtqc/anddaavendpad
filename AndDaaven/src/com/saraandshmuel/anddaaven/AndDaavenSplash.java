@@ -119,13 +119,13 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
         mainScrollView = (ScrollView) findViewById(R.id.MainScreenScrollView);
         mainScrollView.setFocusable(false);
         mainScrollView.setFocusableInTouchMode(false);
-        mainScrollView.setSmoothScrollingEnabled(false);
+        mainScrollView.setSmoothScrollingEnabled(true);
         configurePrayerFocusOrder();
         // Action-bar menu items can claim initial focus after onCreate. Reassert
         // the first prayer only after the decor and toolbar have finished attaching.
         mainScrollView.post(new Runnable() {
             @Override public void run() {
-                mainScrollView.scrollTo(0, 0);
+                mainScrollView.smoothScrollTo(0, 0);
                 shacharitButton.setFocusable(true);
                 shacharitButton.setFocusableInTouchMode(true);
                 shacharitButton.requestFocus();
@@ -248,9 +248,9 @@ public class AndDaavenSplash extends Activity implements OnClickListener, OnItem
             int bottom = top + target.getHeight();
             int scrollY = mainScrollView.getScrollY();
             int viewportBottom = scrollY + mainScrollView.getHeight();
-            if (top < scrollY) mainScrollView.scrollTo(0, top);
+            if (top < scrollY) mainScrollView.smoothScrollTo(0, top);
             else if (bottom > viewportBottom) {
-                mainScrollView.scrollTo(0, bottom - mainScrollView.getHeight());
+                mainScrollView.smoothScrollTo(0, bottom - mainScrollView.getHeight());
             }
         }
         return true;
