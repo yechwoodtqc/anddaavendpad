@@ -68,6 +68,22 @@ public class MainMenuDpadTest {
         instrumentation.waitForIdleSync();
     }
 
+ 
+    private void pressShiftDpad(final int keyCode) {
+        Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        UiAutomation automation = instrumentation.getUiAutomation();
+        long downTime = SystemClock.uptimeMillis();
+        KeyEvent down = new KeyEvent(downTime, downTime,
+                KeyEvent.ACTION_DOWN, keyCode, 0, KeyEvent.META_SHIFT_ON);
+        KeyEvent up = new KeyEvent(downTime, SystemClock.uptimeMillis(),
+                KeyEvent.ACTION_UP, keyCode, 0, KeyEvent.META_SHIFT_ON);
+        down.setSource(InputDevice.SOURCE_DPAD);
+        up.setSource(InputDevice.SOURCE_DPAD);
+        assertTrue(automation.injectInputEvent(down, true));
+        assertTrue(automation.injectInputEvent(up, true));
+        instrumentation.waitForIdleSync();
+    }
+
     private void waitForPrayerFocus(int viewId) throws Exception {
         long deadline = SystemClock.uptimeMillis() + 3000;
         while (SystemClock.uptimeMillis() < deadline) {
@@ -296,6 +312,98 @@ public class MainMenuDpadTest {
                 }
             }
         });
+    }
+
+
+    @Test
+    public void plainHorizontalDpadDoesNotJumpSectionsButShiftedHorizontalDoes() throws Exception {
+        final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        final Instrumentation.ActivityMonitor monitor =
+                instrumentation.addMonitor(AndDaavenTefillaIcs.class.getName(), null, false);
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                activity().findViewById(R.id.ShacharitButton).performClick();
+            }
+        });
+        final Activity launched = instrumentation.waitForMonitorWithTimeout(monitor, 10000);
+        assertNotNull("Prayer reader must launch", launched);
+        final AndDaavenTefilla reader = (AndDaavenTefilla) launched;
+        final View prayerText = reader.findViewById(R.id.DaavenText);
+        long deadline = SystemClock.uptimeMillis() + 10000;
+        while (SystemClock.uptimeMillis() < deadline) {
+            final boolean[] ready = new boolean[1];
+            instrumentation.runOnMainSync(new Runnable() {
+                @Override public void run() {
+                    ready[0] = prayerText.getHeight() > reader.findViewById(R.id.DaavenScroll).getHeight()
+                            && prayerText.getLayout() != null;
+                    prayerText.requestFocus();
+                }
+            });
+            if (ready[0]) break;
+            Thread.sleep(100);
+        }
+        final int[] initialY = new int[1];
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                initialY[0] = reader.findViewById(R.id.DaavenScroll).getScrollY();
+            }
+        });
+        pressDpad(KeyEvent.KEYCODE_DPAD_RIGHT);
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                assertEquals("Unmodified Right must not jump to another prayer section",
+                        initialY[0], reader.findViewById(R.id.DaavenScroll).getScrollY());
+            }
+        });
+        pressShiftDpad(KeyEvent.KEYCODE_DPAD_RIGHT);
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                assertTrue("Shift+Right while prayer text is focused must jump sections",
+                        reader.findViewById(R.id.DaavenScroll).getScrollY() > initialY[0]);
+            }
+        });
+        instrumentation.removeMonitor(monitor);
+    }
+
+    @Test
+    public void selectingPrayerIndexEntryJumpsToThatSection() throws Exception {
+        final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        final Instrumentation.ActivityMonitor monitor =
+                instrumentation.addMonitor(AndDaavenTefillaIcs.class.getName(), null, false);
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                activity().findViewById(R.id.ShacharitButton).performClick();
+            }
+        });
+        final Activity launched = instrumentation.waitForMonitorWithTimeout(monitor, 10000);
+        assertNotNull("Prayer reader must launch", launched);
+        final AndDaavenTefilla reader = (AndDaavenTefilla) launched;
+        final android.app.AlertDialog[] dialog = new android.app.AlertDialog[1];
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                dialog[0] = (android.app.AlertDialog) reader.onCreateDialog(R.id.Index);
+                dialog[0].show();
+            }
+        });
+        instrumentation.waitForIdleSync();
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                android.widget.ListView list = dialog[0].getListView();
+                assertTrue("Index must contain multiple sections", list.getCount() > 1);
+                list.performItemClick(list.getChildAt(1), 1, list.getAdapter().getItemId(1));
+            }
+        });
+        instrumentation.waitForIdleSync();
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                ScrollView scroll = (ScrollView) reader.findViewById(R.id.DaavenScroll);
+                assertTrue("Choosing an index entry must move to that section",
+                        scroll.getScrollY() > 0);
+                assertTrue("Focus must return to the prayer text after an index jump",
+                        reader.findViewById(R.id.DaavenText).hasFocus());
+            }
+        });
+        instrumentation.removeMonitor(monitor);
     }
 
 }
