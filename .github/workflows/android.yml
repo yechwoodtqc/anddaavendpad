@@ -7,6 +7,11 @@ on:
     branches: [ master ]
   workflow_dispatch:
 
+# Keep only the newest validation run for this branch; superseded runs are cancelled.
+concurrency:
+  group: android-dpad-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
