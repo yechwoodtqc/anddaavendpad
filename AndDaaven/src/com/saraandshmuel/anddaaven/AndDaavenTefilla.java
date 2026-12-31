@@ -707,22 +707,36 @@ GestureDetector.OnGestureListener
                     + " (available=" + offsets.size() + ")");
             return;
         }
-        daavenText.requestFocus();
+
+        // The dialog callback runs as the dialog is being dismissed. Post the
+        // actual scroll until after that window/focus transition has completed.
         daavenText.post(new Runnable() {
             @Override public void run() {
                 Layout layout = daavenText.getLayout();
-                if (layout == null) {
-                    Log.w(TAG, "Cannot jump to index; text layout is not ready");
+                if (layout == null || daavenText.getText() == null) {
+                    Log.w(TAG, "Cannot jump to index; prayer text layout is not ready");
                     return;
                 }
+
                 int offset = Math.max(0, Math.min(offsets.get(index),
                         daavenText.getText().length()));
                 int line = layout.getLineForOffset(offset);
-                int y = layout.getLineTop(line);
-                daavenScroll.scrollTo(0, y);
+
+                // Layout line coordinates start inside TextView's compound
+                // padding. ScrollView coordinates start at its child view.
+                int targetY = daavenText.getTop()
+                        + daavenText.getCompoundPaddingTop()
+                        + layout.getLineTop(line)
+                        - daavenScroll.getPaddingTop();
+                int maxY = Math.max(0, daavenText.getBottom()
+                        - daavenScroll.getHeight() + daavenScroll.getPaddingBottom());
+                targetY = Math.max(0, Math.min(targetY, maxY));
+
+                daavenScroll.scrollTo(0, targetY);
                 daavenText.requestFocus();
                 Log.d(TAG, "Index jump: section=" + index + ", offset="
-                        + offset + ", line=" + line + ", y=" + y);
+                        + offset + ", line=" + line + ", y=" + targetY
+                        + ", maxY=" + maxY);
             }
         });
     }
