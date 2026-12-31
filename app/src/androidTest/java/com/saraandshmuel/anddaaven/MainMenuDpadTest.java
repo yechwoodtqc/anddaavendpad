@@ -69,21 +69,6 @@ public class MainMenuDpadTest {
     }
 
  
-    private void pressShiftDpad(final int keyCode) {
-        Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
-        UiAutomation automation = instrumentation.getUiAutomation();
-        long downTime = SystemClock.uptimeMillis();
-        KeyEvent down = new KeyEvent(downTime, downTime,
-                KeyEvent.ACTION_DOWN, keyCode, 0, KeyEvent.META_SHIFT_ON);
-        KeyEvent up = new KeyEvent(downTime, SystemClock.uptimeMillis(),
-                KeyEvent.ACTION_UP, keyCode, 0, KeyEvent.META_SHIFT_ON);
-        down.setSource(InputDevice.SOURCE_DPAD);
-        up.setSource(InputDevice.SOURCE_DPAD);
-        assertTrue(automation.injectInputEvent(down, true));
-        assertTrue(automation.injectInputEvent(up, true));
-        instrumentation.waitForIdleSync();
-    }
-
     private void waitForPrayerFocus(int viewId) throws Exception {
         long deadline = SystemClock.uptimeMillis() + 3000;
         while (SystemClock.uptimeMillis() < deadline) {
@@ -316,7 +301,7 @@ public class MainMenuDpadTest {
 
 
     @Test
-    public void plainHorizontalDpadDoesNotJumpSectionsButShiftedHorizontalDoes() throws Exception {
+    public void horizontalDpadJumpsSectionsOnlyWhenPrayerTextHasFocus() throws Exception {
         final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
         final Instrumentation.ActivityMonitor monitor =
                 instrumentation.addMonitor(AndDaavenTefillaIcs.class.getName(), null, false);
@@ -352,14 +337,7 @@ public class MainMenuDpadTest {
         pressDpad(KeyEvent.KEYCODE_DPAD_RIGHT);
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
-                assertEquals("Unmodified Right must not jump to another prayer section",
-                        initialY[0], reader.findViewById(R.id.DaavenScroll).getScrollY());
-            }
-        });
-        pressShiftDpad(KeyEvent.KEYCODE_DPAD_RIGHT);
-        instrumentation.runOnMainSync(new Runnable() {
-            @Override public void run() {
-                assertTrue("Shift+Right while prayer text is focused must jump sections",
+                assertTrue("Right while prayer text is focused must jump to the next section",
                         reader.findViewById(R.id.DaavenScroll).getScrollY() > initialY[0]);
             }
         });
