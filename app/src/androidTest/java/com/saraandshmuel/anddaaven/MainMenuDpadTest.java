@@ -331,14 +331,28 @@ public class MainMenuDpadTest {
         final int[] initialY = new int[1];
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
+                prayerText.setFocusable(true);
+                prayerText.setFocusableInTouchMode(true);
+                assertTrue("Prayer TextView must accept focus", prayerText.requestFocus());
+                assertTrue("Section navigation must only activate with prayer text focused",
+                        prayerText.hasFocus());
                 initialY[0] = reader.findViewById(R.id.DaavenScroll).getScrollY();
             }
         });
         pressDpad(KeyEvent.KEYCODE_DPAD_RIGHT);
+        final int[] nextY = new int[1];
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
+                nextY[0] = reader.findViewById(R.id.DaavenScroll).getScrollY();
                 assertTrue("Right while prayer text is focused must jump to the next section",
-                        reader.findViewById(R.id.DaavenScroll).getScrollY() > initialY[0]);
+                        nextY[0] > initialY[0]);
+            }
+        });
+        pressDpad(KeyEvent.KEYCODE_DPAD_LEFT);
+        instrumentation.runOnMainSync(new Runnable() {
+            @Override public void run() {
+                assertEquals("Left from the next section must return to the previous section",
+                        initialY[0], reader.findViewById(R.id.DaavenScroll).getScrollY());
             }
         });
         instrumentation.removeMonitor(monitor);
@@ -394,13 +408,18 @@ public class MainMenuDpadTest {
                 android.text.Layout layout = text.getLayout();
                 int offset = reader.model.getSectionOffsets().get(1);
                 int line = layout.getLineForOffset(offset);
-                int expectedY = text.getTop() + text.getCompoundPaddingTop()
+                int expectedLineTop = text.getTop() + text.getCompoundPaddingTop()
                         + layout.getLineTop(line) - scroll.getPaddingTop();
-                int maxY = Math.max(0, text.getBottom() - scroll.getHeight()
-                        + scroll.getPaddingBottom());
-                expectedY = Math.max(0, Math.min(expectedY, maxY));
-                assertEquals("Selecting index row 2 must align its actual section heading",
-                        expectedY, scroll.getScrollY());
+                assertTrue("Selecting index row 2 must move the reader to that section",
+                        scroll.getScrollY() > 0);
+                int visibleTextY = scroll.getScrollY() + scroll.getPaddingTop()
+                        - text.getTop() - text.getCompoundPaddingTop();
+                int visibleLine = layout.getLineForVertical(Math.max(0, visibleTextY));
+                assertTrue("The selected section heading must be at the top of the reader; "
+                                + "expected line=" + line + ", visible line=" + visibleLine,
+                        Math.abs(visibleLine - line) <= 1);
+                assertTrue("Scroll position must be aligned to the selected heading",
+                        Math.abs(scroll.getScrollY() - expectedLineTop) <= 1);
                 assertTrue("Focus must return to the prayer text after an index jump",
                         text.hasFocus());
             }
