@@ -312,14 +312,14 @@ GestureDetector.OnGestureListener
             }
 		}
 
-        // Section navigation is an explicit Shift+Left/Right chord while the
-        // prayer text owns focus. Plain Left/Right must remain normal D-pad
-        // focus navigation through the toolbar and other controls.
-        boolean shiftedSectionKey = (event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0
+        // Left/Right jump between prayer sections only while the prayer text
+        // itself owns focus. On toolbar buttons and every other control, leave
+        // the physical D-pad keys to normal focus navigation.
+        boolean prayerHorizontalSectionKey = daavenText != null
+                && daavenText.hasFocus()
                 && (keyCode == KeyEvent.KEYCODE_DPAD_LEFT
                     || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT);
-        if (sectionJump && daavenText != null && daavenText.hasFocus()
-                && shiftedSectionKey) {
+        if (sectionJump && prayerHorizontalSectionKey) {
             handleEvent = true;
         }
 
@@ -372,7 +372,7 @@ GestureDetector.OnGestureListener
 				result = true;
 				break;
             case KeyEvent.KEYCODE_DPAD_LEFT:
-                if (volumeSectionKey || (event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
+                if (prayerHorizontalSectionKey || volumeSectionKey) {
                     count = -count;
                     jumpSection(count);
                     result = true;
@@ -381,7 +381,7 @@ GestureDetector.OnGestureListener
                 }
                 break;
             case KeyEvent.KEYCODE_DPAD_RIGHT:
-                if (volumeSectionKey || (event.getMetaState() & KeyEvent.META_SHIFT_ON) != 0) {
+                if (prayerHorizontalSectionKey || volumeSectionKey) {
                     jumpSection(count);
                     result = true;
                 } else {
