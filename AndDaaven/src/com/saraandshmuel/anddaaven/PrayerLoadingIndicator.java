@@ -18,6 +18,7 @@ import android.view.View;
 public final class PrayerLoadingIndicator extends View {
     private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint tipPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF arcBounds = new RectF();
     private float density;
 
@@ -46,7 +47,10 @@ public final class PrayerLoadingIndicator extends View {
         arcPaint.setStyle(Paint.Style.STROKE);
         arcPaint.setStrokeWidth(stroke);
         arcPaint.setStrokeCap(Paint.Cap.ROUND);
-        arcPaint.setColor(0xFF285A83);
+        arcPaint.setColor(0xFF1678B5);
+        tipPaint.setStyle(Paint.Style.FILL);
+        tipPaint.setColor(0xFF1678B5);
+        setWillNotDraw(false);
         setLayerType(View.LAYER_TYPE_SOFTWARE, null);
         setContentDescription("Loading prayer");
     }
@@ -62,10 +66,11 @@ public final class PrayerLoadingIndicator extends View {
         arcBounds.set(cx - radius, cy - radius, cx + radius, cy + radius);
         canvas.drawCircle(cx, cy, radius, trackPaint);
 
-        float rotation = (SystemClock.uptimeMillis() % 1100L) * 360f / 1100f;
+        float rotation = (SystemClock.uptimeMillis() % 720L) * 360f / 720f;
         canvas.save();
         canvas.rotate(rotation, cx, cy);
-        canvas.drawArc(arcBounds, -90f, 265f, false, arcPaint);
+        canvas.drawArc(arcBounds, -90f, 105f, false, arcPaint);
+        canvas.drawCircle(cx, cy - radius, 2.5f * density, tipPaint);
         canvas.restore();
 
         if (isShown() && getVisibility() == View.VISIBLE) {
