@@ -411,10 +411,20 @@ public class MainMenuDpadTest {
         instrumentation.runOnMainSync(new Runnable() {
             @Override public void run() {
                 ScrollView scroll = (ScrollView) reader.findViewById(R.id.DaavenScroll);
-                assertTrue("Choosing an index entry must move to that section",
-                        scroll.getScrollY() > 0);
+                android.widget.TextView text =
+                        (android.widget.TextView) reader.findViewById(R.id.DaavenText);
+                android.text.Layout layout = text.getLayout();
+                int offset = reader.model.getSectionOffsets().get(1);
+                int line = layout.getLineForOffset(offset);
+                int expectedY = text.getTop() + text.getCompoundPaddingTop()
+                        + layout.getLineTop(line) - scroll.getPaddingTop();
+                int maxY = Math.max(0, text.getBottom() - scroll.getHeight()
+                        + scroll.getPaddingBottom());
+                expectedY = Math.max(0, Math.min(expectedY, maxY));
+                assertEquals("Selecting index row 2 must align its actual section heading",
+                        expectedY, scroll.getScrollY());
                 assertTrue("Focus must return to the prayer text after an index jump",
-                        reader.findViewById(R.id.DaavenText).hasFocus());
+                        text.hasFocus());
             }
         });
         instrumentation.removeMonitor(monitor);
