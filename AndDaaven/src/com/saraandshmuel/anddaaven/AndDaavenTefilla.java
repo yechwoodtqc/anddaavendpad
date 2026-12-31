@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.graphics.Typeface;
 import android.os.Build.VERSION;
+import android.os.SystemClock;
 import android.os.Bundle;
 import android.os.AsyncTask;
 import android.preference.PreferenceManager;
@@ -95,6 +96,7 @@ GestureDetector.OnGestureListener
 
     private void loadTefillaAsync(final Intent intent) {
         final View loading = findViewById(R.id.TefillaLoading);
+        final long loadingStartedAt = SystemClock.uptimeMillis();
         if (loading != null) loading.setVisibility(View.VISIBLE);
         new AsyncTask<Void, Void, Void>() {
             @Override
@@ -105,18 +107,20 @@ GestureDetector.OnGestureListener
 
             @Override
             protected void onPostExecute(Void unused) {
-                // Wait for the new text to be laid out before removing the cover.
-                daavenText.post(new Runnable() {
+                // Keep the indicator visible long enough for its rotation to be seen
+                // even when the prayer asset is already cached and loads quickly.
+                long visibleFor = SystemClock.uptimeMillis() - loadingStartedAt;
+                long delay = Math.max(0L, 550L - visibleFor);
+                daavenText.postDelayed(new Runnable() {
                     @Override public void run() {
                         if (loading != null) loading.setVisibility(View.GONE);
-                        // Make the actual prayer text the reader's starting focus.
-                        // This prevents the action-bar home item or loading cover from
-                        // retaining D-pad focus after the asynchronous load completes.
                         daavenText.setFocusable(true);
                         daavenText.setFocusableInTouchMode(true);
-                        daavenText.requestFocus();
+                        boolean focused = daavenText.requestFocus();
+                        Log.d(TAG, "Prayer reader focus after load=" + focused
+                                + ", currentFocus=" + getCurrentFocus());
                     }
-                });
+                }, delay);
             }
         }.execute();
     }
@@ -316,9 +320,13 @@ GestureDetector.OnGestureListener
         // itself owns focus. On toolbar buttons and every other control, leave
         // the physical D-pad keys to normal focus navigation.
         boolean prayerHorizontalSectionKey = daavenText != null
-                && daavenText.hasFocus()
+                && getCurrentFocus() == daavenText
                 && (keyCode == KeyEvent.KEYCODE_DPAD_LEFT
                     || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT);
+        Log.d(TAG, "Horizontal D-pad: enabled=" + sectionJump
+                + ", prayerFocused=" + (daavenText != null && daavenText.hasFocus())
+                + ", currentFocus=" + getCurrentFocus()
+                + ", key=" + keyCode);
         if (sectionJump && prayerHorizontalSectionKey) {
             handleEvent = true;
         }
@@ -708,34 +716,35 @@ GestureDetector.OnGestureListener
             return;
         }
 
-        // The dialog callback runs as the dialog is being dismissed. Post the
-        // actual scroll until after that window/focus transition has completed.
-        daavenText.post(new Runnable() {
+        // The dialog dismisses after its click callback. Queue against the
+        // ScrollView so the jump runs after that window transition.
+        daavenScroll.post(new Runnable() {
             @Override public void run() {
                 Layout layout = daavenText.getLayout();
-                if (layout == null || daavenText.getText() == null) {
-                    Log.w(TAG, "Cannot jump to index; prayer text layout is not ready");
+                View child = daavenScroll.getChildAt(0);
+                if (layout == null || child == null || daavenText.getText() == null) {
+                    Log.w(TAG, "Cannot jump to index; prayer layout is not ready");
                     return;
                 }
 
                 int offset = Math.max(0, Math.min(offsets.get(index),
                         daavenText.getText().length()));
                 int line = layout.getLineForOffset(offset);
-
-                // Layout line coordinates start inside TextView's compound
-                // padding. ScrollView coordinates start at its child view.
                 int targetY = daavenText.getTop()
                         + daavenText.getCompoundPaddingTop()
-                        + layout.getLineTop(line)
-                        - daavenScroll.getPaddingTop();
-                int maxY = Math.max(0, daavenText.getBottom()
-                        - daavenScroll.getHeight() + daavenScroll.getPaddingBottom());
+                        + layout.getLineTop(line) - daavenScroll.getPaddingTop();
+                int viewportHeight = daavenScroll.getHeight()
+                        - daavenScroll.getPaddingTop() - daavenScroll.getPaddingBottom();
+                int maxY = Math.max(0, child.getHeight() - viewportHeight);
                 targetY = Math.max(0, Math.min(targetY, maxY));
 
                 daavenScroll.scrollTo(0, targetY);
+                daavenText.setFocusable(true);
+                daavenText.setFocusableInTouchMode(true);
                 daavenText.requestFocus();
-                Log.d(TAG, "Index jump: section=" + index + ", offset="
+                Log.d(TAG, "Index jump completed: row=" + index + ", offset="
                         + offset + ", line=" + line + ", y=" + targetY
+                        + ", actualY=" + daavenScroll.getScrollY()
                         + ", maxY=" + maxY);
             }
         });
